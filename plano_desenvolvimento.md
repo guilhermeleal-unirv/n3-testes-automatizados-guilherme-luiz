@@ -98,13 +98,13 @@ flowchart TD
 - [x] **Commit 2** (`test(rf01): adiciona testes unitarios AAA para elegibilidade e prazo (Red)`) — **Concluída** (branch `test/onda2a-rf01-red`)
 
 #### Trilha 2B — Testes Unitários RF02 (`tests/test_rf02_multa.py`)
-- [ ] Escrever testes AAA para isenção (0 e 3 dias → `Decimal("0.00")`)
-- [ ] Escrever testes AAA para faixa de 4 a 10 dias (4 dias → `10.00`, 10 dias → `25.00`)
-- [ ] Escrever testes AAA para faixa acima de 10 dias (11 dias → `30.00`, 34 dias → `145.00`)
-- [ ] Escrever testes AAA para o teto máximo (35 dias → `150.00`, 36 dias → `150.00`, 100 dias → `150.00`)
-- [ ] Escrever testes AAA para entradas inválidas (`ValueError`: dias negativos, perfil nulo/desconhecido, tipos inválidos)
-- [ ] Rodar `pytest tests/test_rf02_multa.py` e confirmar falha esperada (**Red**)
-- [ ] **Commit 3** (`test(rf02): adiciona testes unitarios AAA para calculo de multa e BVA (Red)`)
+- [x] Escrever testes AAA para isenção (0 e 3 dias → `Decimal("0.00")`) — **Concluída** (BVA-21, CT-20, BVA-22)
+- [x] Escrever testes AAA para faixa de 4 a 10 dias (4 dias → `10.00`, 10 dias → `25.00`) — **Concluída** (BVA-23, CT-21, BVA-24)
+- [x] Escrever testes AAA para faixa acima de 10 dias (11 dias → `30.00`, 34 dias → `145.00`) — **Concluída** (BVA-25, CT-22, BVA-26)
+- [x] Escrever testes AAA para o teto máximo (35 dias → `150.00`, 36 dias → `150.00`, 100 dias → `150.00`) — **Concluída** (BVA-27, BVA-28, CT-23 e 100 dias)
+- [x] Escrever testes AAA para entradas inválidas (`ValueError`: dias negativos, perfil nulo/desconhecido, tipos inválidos) — **Concluída** (BVA-20, CT-24..CT-27, `bool` rejeitado como inteiro)
+- [x] Rodar `pytest tests/test_rf02_multa.py` e confirmar falha esperada (**Red**) — **Concluída** (25 casos falhando por `NotImplementedError`)
+- [x] **Commit 3** (`test(rf02): adiciona testes unitarios AAA para calculo de multa e BVA (Red)`) — **Concluída** (branch `test/onda2b-rf02-red`)
 
 ---
 
@@ -187,7 +187,7 @@ flowchart TD
 | **Onda 1B** — Contratos de Domínio | Guilherme | `main` | **Concluída** | `c5338d5` | `src/domain/models.py`, `exceptions.py` e stub `calculadora_emprestimo.py` com `NotImplementedError` para TDD Red |
 | **Onda 1C** — Frontend Estático | Guilherme | `main` | **Concluída** | `731312b` | `static/index.html`, `styles.css` e `app.js` integrados aos endpoints RF01 e RF02 |
 | **Onda 2A** — TDD Red RF01 | Guilherme | `test/onda2a-rf01-red` | **Concluída** | _commit da branch_ | `tests/test_rf01_emprestimo.py`: 38 casos AAA cobrindo EP (CT-01..13) e BVA (BVA-01..17), TDD Red validado |
-| **Onda 2B** — TDD Red RF02 | _A definir_ | `test/onda2b-rf02-red` | Pendente | — | — |
+| **Onda 2B** — TDD Red RF02 | Luiz Felipe | `test/onda2b-rf02-red` | **Concluída** | _commit da branch_ | `tests/test_rf02_multa.py`: 25 casos AAA cobrindo EP (CT-20..27) e BVA (BVA-20..28 + 100 dias), TDD Red validado (`NotImplementedError`) |
 | **Onda 3A** — TDD Green RF01 | _A definir_ | `feat/onda3a-rf01-green` | Pendente | — | — |
 | **Onda 3B** — TDD Green RF02 | _A definir_ | `feat/onda3b-rf02-green` | Pendente | — | — |
 | **Onda 3C** — API FastAPI + Testes API | _A definir_ | `feat/onda3c-api-fastapi` | Pendente | — | — |
