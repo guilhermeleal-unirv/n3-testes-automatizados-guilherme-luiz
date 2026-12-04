@@ -110,15 +110,15 @@ flowchart TD
 
 ### Onda 3 — TDD Fase GREEN + API FastAPI *(3 Trilhas em Paralelo)*
 
-#### Trilha 3A — Implementação RF01 (`src/domain/calculadora_emprestimo.py`)
-- [ ] Implementar validações de entrada e `validar_emprestimo`
-- [ ] Rodar `pytest tests/test_rf01_emprestimo.py` até 100% passar (**Green**)
-- [ ] **Commit 4** (`feat(rf01): implementa validar_emprestimo na CalculadoraEmprestimo (Green)`)
+#### Trilha 3A — Implementação RF01 (`src/domain/calculadora_emprestimo.py`) — **CONCLUÍDA**
+- [x] Implementar validações de entrada e `validar_emprestimo` — **Concluída** (por Guilherme)
+- [x] Rodar `pytest tests/test_rf01_emprestimo.py` até 100% passar (**Green**) — **Concluída** (38/38 testes passando)
+- [x] **Commit 4** (`feat(rf01): implementa validar_emprestimo na CalculadoraEmprestimo (Green)`) — **Concluída** (branch `feat/onda3ab-calculadora-green`)
 
-#### Trilha 3B — Implementação RF02 (`src/domain/calculadora_emprestimo.py`)
-- [ ] Implementar `calcular_multa` com `Decimal`, faixas progressivas e teto de `R$ 150,00`
-- [ ] Rodar `pytest tests/test_rf02_multa.py` até 100% passar (**Green**)
-- [ ] **Commit 5** (`feat(rf02): implementa calcular_multa com faixas progressivas e teto (Green)`)
+#### Trilha 3B — Implementação RF02 (`src/domain/calculadora_emprestimo.py`) — **CONCLUÍDA**
+- [x] Implementar `calcular_multa` com `Decimal`, faixas progressivas e teto de `R$ 150,00` — **Concluída** (por Guilherme)
+- [x] Rodar `pytest tests/test_rf02_multa.py` até 100% passar (**Green**) — **Concluída** (63/63 testes passando: 38 RF01 + 25 RF02)
+- [x] **Commit 5** (`feat(rf02): implementa calcular_multa com faixas progressivas e teto (Green)`) — **Concluída** (branch `feat/onda3ab-calculadora-green`)
 
 #### Trilha 3C — Camada FastAPI e Testes de Integração (`src/api/` e `tests/test_api.py`)
 - [ ] Criar `src/api/schemas.py` com modelos Pydantic de entrada e saída
@@ -186,10 +186,10 @@ flowchart TD
 | **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `2d626c5` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
 | **Onda 1B** — Contratos de Domínio | Guilherme | `main` | **Concluída** | `c5338d5` | `src/domain/models.py`, `exceptions.py` e stub `calculadora_emprestimo.py` com `NotImplementedError` para TDD Red |
 | **Onda 1C** — Frontend Estático | Guilherme | `main` | **Concluída** | `731312b` | `static/index.html`, `styles.css` e `app.js` integrados aos endpoints RF01 e RF02 |
-| **Onda 2A** — TDD Red RF01 | Guilherme | `test/onda2a-rf01-red` | **Concluída** | _commit da branch_ | `tests/test_rf01_emprestimo.py`: 38 casos AAA cobrindo EP (CT-01..13) e BVA (BVA-01..17), TDD Red validado |
+| **Onda 2A** — TDD Red RF01 | Guilherme | `test/onda2a-rf01-red` | **Concluída** | `4598486` | `tests/test_rf01_emprestimo.py`: 38 casos AAA cobrindo EP (CT-01..13) e BVA (BVA-01..17), TDD Red validado |
 | **Onda 2B** — TDD Red RF02 | Luiz Felipe | `test/onda2b-rf02-red` | **Concluída** | _commit da branch_ | `tests/test_rf02_multa.py`: 25 casos AAA cobrindo EP (CT-20..27) e BVA (BVA-20..28 + 100 dias), TDD Red validado (`NotImplementedError`) |
-| **Onda 3A** — TDD Green RF01 | _A definir_ | `feat/onda3a-rf01-green` | Pendente | — | — |
-| **Onda 3B** — TDD Green RF02 | _A definir_ | `feat/onda3b-rf02-green` | Pendente | — | — |
+| **Onda 3A** — TDD Green RF01 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | `c8b8989` | `validar_emprestimo` implementado com 38/38 testes passando |
+| **Onda 3B** — TDD Green RF02 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | _commit da branch_ | `calcular_multa` implementado com `Decimal` e teto R$ 150,00; suíte completa 63/63 passando |
 | **Onda 3C** — API FastAPI + Testes API | _A definir_ | `feat/onda3c-api-fastapi` | Pendente | — | — |
 | **Onda 4A/4B** — Cobertura & Estática | _A definir_ | `refactor/onda4-qualidade` | Pendente | — | — |
 | **Onda 5** — Análise de Mutantes | _A definir_ | `docs/onda5-mutantes` | Pendente | — | — |
