@@ -12,6 +12,12 @@ from src.domain.models import PerfilUsuario, ResultadoEmprestimo
 class CalculadoraEmprestimo:
     """Gerencia elegibilidade de empréstimos (RF01) e cálculo de multas (RF02)."""
 
+    DIAS_ISENCAO = 3
+    LIMITE_FAIXA_BASICA = 10
+    VALOR_DIA_BASICO = Decimal("2.50")
+    VALOR_DIA_EXCEDENTE = Decimal("5.00")
+    TETO_MULTA = Decimal("150.00")
+
     @staticmethod
     def _validar_perfil(perfil: PerfilUsuario) -> None:
         if not isinstance(perfil, PerfilUsuario):
@@ -71,4 +77,19 @@ class CalculadoraEmprestimo:
         perfil: PerfilUsuario,
     ) -> Decimal:
         """Calcula o valor da multa por atraso respeitando faixas e teto máximo."""
-        raise NotImplementedError("A ser implementado na Onda 3B (TDD Green).")
+        self._validar_inteiro_nao_negativo(dias_atraso, "dias_atraso")
+        self._validar_perfil(perfil)
+
+        if dias_atraso <= self.DIAS_ISENCAO:
+            return Decimal("0.00")
+
+        if dias_atraso <= self.LIMITE_FAIXA_BASICA:
+            multa = Decimal(dias_atraso) * self.VALOR_DIA_BASICO
+        else:
+            dias_excedentes = dias_atraso - self.LIMITE_FAIXA_BASICA
+            multa = (
+                Decimal(self.LIMITE_FAIXA_BASICA) * self.VALOR_DIA_BASICO
+                + Decimal(dias_excedentes) * self.VALOR_DIA_EXCEDENTE
+            )
+
+        return min(multa, self.TETO_MULTA).quantize(Decimal("0.01"))
