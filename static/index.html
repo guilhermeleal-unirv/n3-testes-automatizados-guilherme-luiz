@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Universitária — CalculadoraEmprestimo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Biblioteca Universitária · FastAPI + TDD</span>
+      <h1>Calculadora de Empréstimos e Multas</h1>
+      <p class="subtitle">
+        Valide a elegibilidade de novos empréstimos (RF01) e calcule multas progressivas por atraso (RF02).
+      </p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <!-- RF01: Elegibilidade e Prazo -->
+    <section class="card" aria-labelledby="rf01-title">
+      <div class="card-header">
+        <span class="tag">RF01</span>
+        <h2 id="rf01-title">Elegibilidade e Prazo de Empréstimo</h2>
+      </div>
+
+      <form id="form-emprestimo" novalidate>
+        <div class="field">
+          <label for="emp-perfil">Perfil do Usuário</label>
+          <select id="emp-perfil" name="perfil" required>
+            <option value="GRADUACAO">Graduação (máx. 3 livros · 15 dias)</option>
+            <option value="POS_GRADUACAO">Pós-Graduação (máx. 5 livros · 30 dias)</option>
+            <option value="PROFESSOR">Professor (máx. 10 livros · 45 dias)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="emp-atuais">Livros já emprestados</label>
+            <input id="emp-atuais" name="livros_atuais" type="number" value="0" required />
+          </div>
+          <div class="field">
+            <label for="emp-solicitados">Livros solicitados</label>
+            <input id="emp-solicitados" name="livros_solicitados" type="number" value="1" required />
+          </div>
+        </div>
+
+        <label class="checkbox-field" for="emp-pendencia">
+          <input id="emp-pendencia" name="possui_pendencia" type="checkbox" />
+          <span>Possui multa pendente ou livro em atraso</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Validar Empréstimo</button>
+      </form>
+
+      <div id="resultado-emprestimo" class="result hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- RF02: Cálculo de Multa -->
+    <section class="card" aria-labelledby="rf02-title">
+      <div class="card-header">
+        <span class="tag">RF02</span>
+        <h2 id="rf02-title">Cálculo de Multa por Atraso</h2>
+      </div>
+
+      <form id="form-multa" novalidate>
+        <div class="field">
+          <label for="multa-perfil">Perfil do Usuário</label>
+          <select id="multa-perfil" name="perfil" required>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="POS_GRADUACAO">Pós-Graduação</option>
+            <option value="PROFESSOR">Professor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="multa-dias">Dias de atraso</label>
+          <input id="multa-dias" name="dias_atraso" type="number" value="0" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Calcular Multa</button>
+      </form>
+
+      <div id="resultado-multa" class="result hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section class="container rules-strip" aria-label="Resumo das regras de negócio">
+    <div class="rule-item">
+      <strong>Tolerância (0 a 3 dias)</strong>
+      <span>Isenção total — R$ 0,00</span>
+    </div>
+    <div class="rule-item">
+      <strong>Faixa 1 (4 a 10 dias)</strong>
+      <span>R$ 2,50/dia desde o 1º dia</span>
+    </div>
+    <div class="rule-item">
+      <strong>Faixa 2 (&gt; 10 dias)</strong>
+      <span>R$ 25,00 + R$ 5,00/dia excedente</span>
+    </div>
+    <div class="rule-item">
+      <strong>Teto Máximo</strong>
+      <span>Limitado a R$ 150,00 (a partir de 35 dias)</span>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <span>Documentação interativa da API: <a href="/docs" target="_blank" rel="noopener">/docs (Swagger UI)</a></span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
