@@ -69,10 +69,10 @@ flowchart TD
 ### Onda 1 — Modelagem Caixa-Preta, Contratos e Frontend *(3 Trilhas em Paralelo)*
 
 #### Trilha 1A — Documentação Caixa-Preta (`docs/casos_de_teste.md`)
-- [ ] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF01 (perfil, livros atuais, livros solicitados, pendências)
-- [ ] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF02 (dias de atraso por faixa, perfil)
-- [ ] Definir tabela de **Análise do Valor Limite (BVA)** para RF01 (Graduação: 2/3/4; Pós: 4/5/6; Professor: 9/10/11; entradas: -1/0/1)
-- [ ] Definir tabela de **Análise do Valor Limite (BVA)** para RF02 (dias: -1, 0, 3, 4, 10, 11, 34, 35 [teto exato R$ 150,00], 36)
+- [x] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF01 (perfil, livros atuais, livros solicitados, pendências) — **Concluída** (classes CV-01..CV-07 / CI-01..CI-09, casos CT-01..CT-13)
+- [x] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF02 (dias de atraso por faixa, perfil) — **Concluída** (classes CV-08..CV-12 / CI-10..CI-13, casos CT-20..CT-27)
+- [x] Definir tabela de **Análise do Valor Limite (BVA)** para RF01 (Graduação: 2/3/4; Pós: 4/5/6; Professor: 9/10/11; entradas: -1/0/1) — **Concluída** (BVA-01..BVA-17)
+- [x] Definir tabela de **Análise do Valor Limite (BVA)** para RF02 (dias: -1, 0, 3, 4, 10, 11, 34, 35 [teto exato R$ 150,00], 36) — **Concluída** (BVA-20..BVA-28; 34d → R$ 145,00, 35d → R$ 150,00, 36d → R$ 150,00)
 
 #### Trilha 1B — Contratos de Domínio (`src/domain/`)
 - [ ] Criar `src/domain/models.py` com `PerfilUsuario(Enum)` (`GRADUACAO`, `POS_GRADUACAO`, `PROFESSOR`) e `ResultadoEmprestimo`
@@ -183,7 +183,7 @@ flowchart TD
 | Onda / Trilha | Responsável | Branch | Status | Commit(s) | Observações / Detalhes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Onda 0** — Setup & Git | Guilherme | `main` | **Concluída** | `444a3ed`, `f2d95b3` | `.venv`, `requirements.txt`, `pyproject.toml`, `.gitignore`, `README.md` e push inicial |
-| **Onda 1A** — Casos de Teste (EP/BVA) | _A definir_ | `docs/onda1a-casos-teste` | Pendente | — | — |
+| **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `2d626c5` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
 | **Onda 1B** — Contratos de Domínio | _A definir_ | `feat/onda1b-contratos` | Pendente | — | — |
 | **Onda 1C** — Frontend Estático | _A definir_ | `feat/onda1c-frontend` | Pendente | — | — |
 | **Onda 2A** — TDD Red RF01 | _A definir_ | `test/onda2a-rf01-red` | Pendente | — | — |
