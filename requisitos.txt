@@ -1,0 +1,72 @@
+O objetivo é projetar, implementar e validar um módulo de regras de negócio. Vocês devem
+desenvolver o componente CalculadoraEmprestimo, responsável por gerenciar a elegibilidade de
+empréstimos e o cálculo de multas por atraso em um sistema de biblioteca universitária.
+RF01 — Elegibilidade e Prazo de Empréstimo
+O método responsável por validar um novo empréstimo deve receber o perfil do usuário, a
+quantidade de livros já emprestados no momento, a quantidade de livros solicitados e um
+indicador se há pendências financeiras/atrasos:
+Graduação: limite máximo de 3 livros simultâneos; prazo de devolução de 15 dias.
+Pós-Graduação: limite máximo de 5 livros simultâneos; prazo de devolução de 30 dias.
+Professor: limite máximo de 10 livros simultâneos; prazo de devolução de 45 dias.
+Bloqueio por Pendência: Usuários com qualquer multa pendente ou livro em atraso devem ter
+o empréstimo recusado (lançando uma exceção de regra de negócio).
+Bloqueio por Limite: Se a soma dos livros atuais com os solicitados ultrapassar o limite do
+perfil, o empréstimo deve ser recusado.
+RF02 — Cálculo de Multa por Atraso
+O método responsável por calcular o valor da multa recebe a quantidade de dias de atraso e o
+perfil do usuário, obedecendo às seguintes regras:
+0 a 3 dias de atraso: isenção total (tolerância de R$0,00).
+4 a 10 dias de atraso: cobrança de R$2,50 por dia de atraso (contabilizando todos os dias
+desde o 1º dia).
+Acima de 10 dias de atraso: cobrança de R$2,50/dia para os primeiros 10 dias + R$5,00/dia
+para cada dia excedente.
+Teto Máximo: O valor final da multa nunca poderá ultrapassar R$150,00, independentemente
+da quantidade de dias de atraso.
+Tratamento de Entradas Inválidas: Quantidade de dias negativa (&lt; 0), quantidade de livros
+inválida ou perfil de usuário nulo/desconhecido devem lançar exceção específica
+(IllegalArgumentException, ValueError ou equivalente).
+Com base apenas na especificação, elabore a documentação dos casos de teste aplicando:
+
+
+
+Partição de Equivalência: Mapeie todas as classes válidas e inválidas para as entradas do
+sistema.
+Análise do Valor Limite (BVA): Defina os valores exatos nas fronteiras críticas (ex.: limites
+de livros por perfil; 0, 3, 4, 10 e 11 dias de atraso; e o ponto exato em que a multa atinge o teto de
+R$150,00).
+Implemente o módulo seguindo estritamente o ciclo incremental do TDD :
+● Escreva os testes unitários automatizados antes do código de produção.
+● Estruture cada método de teste seguindo claramente o padrão AAA — Arrange
+(Configuração), Act (Chamada) e Assert (Afirmação).
+● Utilize um repositório Git para registrar a evolução incremental do TDD (exige-se um
+histórico com no mínimo 5 commits progressivos demonstrando a criação dos testes e a
+evolução do código).
+Com a implementação concluída e todos os testes funcionais passando:
+Cobertura de Código: Execute uma ferramenta de análise de cobertura para extrair os
+relatórios de Cobertura de Instruções (Linhas) e Cobertura de Ramos (Decisões). Caso algum
+ramo não tenha sido exercitado, crie testes complementares até atingir &gt;= 90% de cobertura
+de ramos.
+Análise de Mutantes: Insira manualmente 3 defeitos intencionais (mutantes) no código de
+produção (um por vez — ex.: alterar um operador relacional &lt;= para &lt;, modificar uma
+constante financeira ou inverter uma condição lógica). Execute a suíte de testes para cada
+mutante e registre se a suíte conseguiu &quot;matar&quot; o mutante (falhando) ou se ele &quot;sobreviveu&quot;
+(todos os testes passaram). Lembre-se de reverter as mutações ao final!
+Submeta o código-fonte e os testes a uma ferramenta de análise estática:
+Registre os apontamentos iniciais (code smells, complexidade ciclomática, nomenclatura,
+etc.).
+Refatore o código para corrigir as anomalias apontadas e apresente o comparativo final.
+A entrega deverá ser realizada via Classroom contendo dois itens:
+Código-Fonte e Histórico Git: Link para o repositório remoto (GitHub/GitLab) contendo o
+projeto completo, incluindo a pasta oculta .git para validação do histórico de commits.
+Relatório Técnico em PDF, de 4 a 6 páginas:
+Tabela completa de Partição de Equivalência e Análise do Valor Limite.
+Evidências (prints) da execução da suíte de testes passando e dos relatórios de cobertura de
+linhas e ramos (&gt;=90%).
+Tabela de Análise de Mutação detalhando os 3 mutantes inseridos, o resultado obtido
+(Morto/Sobrevivente) e o ajuste feito na suíte caso algum tenha sobrevivido.
+Evidências da análise estática (&quot;antes x depois&quot;).
+
+Página 3 de
+Um breve parecer técnico (1 a 2 parágrafos) discutindo por que atingir 100% de cobertura de
+código nem sempre garante ausência de defeitos e como o Princípio de Pareto (Regra 80-20)
+orienta o esforço de testes em projetos reais.

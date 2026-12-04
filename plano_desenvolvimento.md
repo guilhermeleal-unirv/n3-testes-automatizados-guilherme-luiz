@@ -1,0 +1,166 @@
+# Plano de Desenvolvimento — `CalculadoraEmprestimo`
+
+- **Repositório GitHub**: https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz
+- **Stack**: Python + FastAPI + Frontend Estático (HTML/CSS/JS)
+- **Qualidade**: TDD (AAA), `pytest` + `pytest-cov` (`>= 90%` cobertura de ramos), 3 Mutantes Manuais, Análise Estática (`pylint`, `ruff`, `radon`), Relatório Técnico em PDF (4 a 6 páginas)
+
+---
+
+## Mapa de Execução em Paralelo (Ondas)
+
+```mermaid
+flowchart TD
+    O0["Onda 0: Setup, .venv e Git Remote"]
+
+    O0 --> T1A["Onda 1A: Casos de Teste Caixa-Preta\n(EP + BVA em docs/casos_de_teste.md)"]
+    O0 --> T1B["Onda 1B: Contratos de Domínio\n(models.py, exceptions.py, stub)"]
+    O0 --> T1C["Onda 1C: Frontend Estático\n(index.html, styles.css, app.js)"]
+
+    T1A --> T2A["Onda 2A: TDD Red — Testes RF01\n(tests/test_rf01_emprestimo.py)"]
+    T1B --> T2A
+    T1A --> T2B["Onda 2B: TDD Red — Testes RF02\n(tests/test_rf02_multa.py)"]
+    T1B --> T2B
+
+    T2A --> T3A["Onda 3A: TDD Green — RF01\n(validar_emprestimo)"]
+    T2B --> T3B["Onda 3B: TDD Green — RF02\n(calcular_multa)"]
+    T1B --> T3C["Onda 3C: API FastAPI + Testes API\n(schemas.py, app.py, test_api.py)"]
+    T1C --> T3C
+
+    T3A --> T4A["Onda 4A: Cobertura Linhas/Ramos >= 90%"]
+    T3B --> T4A
+    T3C --> T4A
+    T4A --> T4B["Onda 4B: Análise Estática (Antes x Depois)\ne Refatoração"]
+
+    T4B --> O5["Onda 5: Análise de Mutantes\n(3 mutantes, 1 por vez + reversão)"]
+
+    O5 --> T6A["Onda 6A: Relatório Técnico HTML -> PDF\n(4 a 6 páginas + Parecer Pareto)"]
+    O5 --> T6B["Onda 6B: Verificação Manual UI/API\n(uvicorn + navegador)"]
+
+    T6A --> END["Entrega: Commit Final + git push origin main"]
+    T6B --> END
+```
+
+> **Nota sobre commits Git e TDD**: Mesmo executando trilhas em paralelo, os commits no Git devem registrar claramente a sequência incremental do TDD (mínimo 5 commits exigidos; plano prevê 9 commits progressivos).
+
+---
+
+## Checklist de Tarefas por Onda
+
+### Onda 0 — Setup do Projeto e Repositório Git *(Sequencial — Base)*
+- [x] Inicializar repositório Git (`git init -b main`) e configurar `remote origin` para `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz.git`
+- [x] Criar ambiente virtual Python (`.venv`)
+- [x] Criar `.gitignore`, `requirements.txt` (`fastapi`, `uvicorn[standard]`, `httpx`, `pytest`, `pytest-cov`, `pylint`, `ruff`, `radon`) e `pyproject.toml`
+- [x] Instalar dependências na `.venv`
+- [x] **Commit 1** (`chore: inicializa estrutura do projeto e configuracoes de qualidade`)
+
+---
+
+### Onda 1 — Modelagem Caixa-Preta, Contratos e Frontend *(3 Trilhas em Paralelo)*
+
+#### Trilha 1A — Documentação Caixa-Preta (`docs/casos_de_teste.md`)
+- [ ] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF01 (perfil, livros atuais, livros solicitados, pendências)
+- [ ] Mapear todas as classes válidas e inválidas de **Partição de Equivalência** para RF02 (dias de atraso por faixa, perfil)
+- [ ] Definir tabela de **Análise do Valor Limite (BVA)** para RF01 (Graduação: 2/3/4; Pós: 4/5/6; Professor: 9/10/11; entradas: -1/0/1)
+- [ ] Definir tabela de **Análise do Valor Limite (BVA)** para RF02 (dias: -1, 0, 3, 4, 10, 11, 34, 35 [teto exato R$ 150,00], 36)
+
+#### Trilha 1B — Contratos de Domínio (`src/domain/`)
+- [ ] Criar `src/domain/models.py` com `PerfilUsuario(Enum)` (`GRADUACAO`, `POS_GRADUACAO`, `PROFESSOR`) e `ResultadoEmprestimo`
+- [ ] Criar `src/domain/exceptions.py` com `RegraNegocioError`, `PendenciaFinanceiraError` e `LimiteLivrosExcedidoError`
+- [ ] Criar esqueleto inicial de `src/domain/calculadora_emprestimo.py` com as assinaturas de `validar_emprestimo` e `calcular_multa` lançando `NotImplementedError` (para o ciclo TDD Red)
+
+#### Trilha 1C — Frontend Estático (`static/`)
+- [ ] Criar `static/index.html` com formulários para RF01 (Validador de Empréstimo) e RF02 (Calculadora de Multa)
+- [ ] Criar `static/styles.css` com layout responsivo, claro e visual de status (aprovado / recusado / erro)
+- [ ] Criar `static/app.js` integrando via `fetch` aos endpoints `POST /api/emprestimos/validar` e `POST /api/multas/calcular`
+
+---
+
+### Onda 2 — TDD Fase RED: Testes Unitários Antes do Código *(2 Trilhas em Paralelo)*
+
+#### Trilha 2A — Testes Unitários RF01 (`tests/test_rf01_emprestimo.py`)
+- [ ] Escrever testes no padrão **AAA (Arrange, Act, Assert)** para elegibilidade e prazos (Graduação 15d, Pós 30d, Professor 45d)
+- [ ] Escrever testes AAA de valores limite (exatamente no limite vs. 1 acima do limite por perfil)
+- [ ] Escrever testes AAA para bloqueio por pendência financeira/atraso (`PendenciaFinanceiraError`)
+- [ ] Escrever testes AAA para bloqueio por limite excedido (`LimiteLivrosExcedidoError`)
+- [ ] Escrever testes AAA para entradas inválidas (`ValueError`: perfil nulo/desconhecido, livros negativos, `livros_solicitados <= 0`, tipos inválidos)
+- [ ] Rodar `pytest tests/test_rf01_emprestimo.py` e confirmar falha esperada (**Red**)
+- [ ] **Commit 2** (`test(rf01): adiciona testes unitarios AAA para elegibilidade e prazo (Red)`)
+
+#### Trilha 2B — Testes Unitários RF02 (`tests/test_rf02_multa.py`)
+- [ ] Escrever testes AAA para isenção (0 e 3 dias → `Decimal("0.00")`)
+- [ ] Escrever testes AAA para faixa de 4 a 10 dias (4 dias → `10.00`, 10 dias → `25.00`)
+- [ ] Escrever testes AAA para faixa acima de 10 dias (11 dias → `30.00`, 34 dias → `145.00`)
+- [ ] Escrever testes AAA para o teto máximo (35 dias → `150.00`, 36 dias → `150.00`, 100 dias → `150.00`)
+- [ ] Escrever testes AAA para entradas inválidas (`ValueError`: dias negativos, perfil nulo/desconhecido, tipos inválidos)
+- [ ] Rodar `pytest tests/test_rf02_multa.py` e confirmar falha esperada (**Red**)
+- [ ] **Commit 3** (`test(rf02): adiciona testes unitarios AAA para calculo de multa e BVA (Red)`)
+
+---
+
+### Onda 3 — TDD Fase GREEN + API FastAPI *(3 Trilhas em Paralelo)*
+
+#### Trilha 3A — Implementação RF01 (`src/domain/calculadora_emprestimo.py`)
+- [ ] Implementar validações de entrada e `validar_emprestimo`
+- [ ] Rodar `pytest tests/test_rf01_emprestimo.py` até 100% passar (**Green**)
+- [ ] **Commit 4** (`feat(rf01): implementa validar_emprestimo na CalculadoraEmprestimo (Green)`)
+
+#### Trilha 3B — Implementação RF02 (`src/domain/calculadora_emprestimo.py`)
+- [ ] Implementar `calcular_multa` com `Decimal`, faixas progressivas e teto de `R$ 150,00`
+- [ ] Rodar `pytest tests/test_rf02_multa.py` até 100% passar (**Green**)
+- [ ] **Commit 5** (`feat(rf02): implementa calcular_multa com faixas progressivas e teto (Green)`)
+
+#### Trilha 3C — Camada FastAPI e Testes de Integração (`src/api/` e `tests/test_api.py`)
+- [ ] Criar `src/api/schemas.py` com modelos Pydantic de entrada e saída
+- [ ] Criar `src/api/app.py` com `POST /api/emprestimos/validar`, `POST /api/multas/calcular`, `GET /health` e serviço de arquivos estáticos (`/` e `/static`)
+- [ ] Criar `tests/test_api.py` usando `TestClient` (sucesso, bloqueios de regra de negócio e erros de validação)
+- [ ] Rodar `pytest` completo e confirmar todos os testes passando
+- [ ] **Commit 6** (`feat(api): adiciona API FastAPI, frontend estatico e testes de integracao`)
+
+---
+
+### Onda 4 — Cobertura de Código e Análise Estática *(Sequencial com Evidências)*
+
+#### Trilha 4A — Cobertura de Instruções (Linhas) e Ramos (Decisões)
+- [ ] Executar `pytest --cov=src --cov-branch --cov-report=term-missing --cov-report=html`
+- [ ] Verificar se algum ramo não foi exercitado e criar testes complementares até atingir **>= 90% de cobertura de ramos** (meta: ~100% em `src/domain/`)
+- [ ] Salvar evidências (saída de terminal + relatório HTML/print em `docs/evidencias/`)
+- [ ] **Commit 7** (`test: complementa testes para atingir >= 90% de cobertura de ramos`)
+
+#### Trilha 4B — Análise Estática ("Antes x Depois") e Refatoração
+- [ ] Executar `pylint src tests`, `ruff check src tests` e `radon cc src -s` e salvar log **ANTES** em `docs/evidencias/analise_estatica_antes.txt`
+- [ ] Refatorar código-fonte e testes para corrigir todos os apontamentos (code smells, complexidade ciclomática, nomenclatura, docstrings)
+- [ ] Re-executar `pylint`, `ruff`, `radon` e `pytest` e salvar log **DEPOIS** em `docs/evidencias/analise_estatica_depois.txt`
+- [ ] **Commit 8** (`refactor: corrige apontamentos da analise estatica (pylint, ruff e radon)`)
+
+---
+
+### Onda 5 — Análise de Mutantes *(Sequencial — 1 Mutante por Vez)*
+- [ ] **Mutante 1** (Operador relacional em RF01): alterar `total_livros > limite` → `total_livros >= limite`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
+- [ ] **Mutante 2** (Constante financeira em RF02): alterar `TETO_MULTA = Decimal("150.00")` → `Decimal("140.00")`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
+- [ ] **Mutante 3** (Fronteira de faixa em RF02): alterar `dias_atraso <= 3` → `dias_atraso < 3`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
+- [ ] Caso algum mutante sobreviva, adicionar teste para matá-lo e registrar o ajuste
+- [ ] Confirmar `git diff` vazio (nenhuma mutação residual) e suíte 100% verde
+- [ ] Salvar evidências em `docs/evidencias/mutantes.md`
+
+---
+
+### Onda 6 — Relatório Técnico PDF, Verificação E2E e Entrega *(2 Trilhas em Paralelo → Push)*
+
+#### Trilha 6A — Relatório Técnico em PDF (4 a 6 páginas)
+- [ ] Redigir o **parecer técnico** (1 a 2 parágrafos) sobre por que 100% de cobertura não garante ausência de defeitos e como o Princípio de Pareto (80-20) orienta o esforço de testes
+- [ ] Montar `docs/relatorio_tecnico.html` reunindo:
+  - Tabelas completas de Partição de Equivalência e BVA
+  - Evidências da execução dos testes e cobertura de linhas/ramos (>= 90%)
+  - Tabela de Análise de Mutação (3 mutantes)
+  - Evidências "Antes x Depois" da Análise Estática
+  - Parecer técnico final
+- [ ] Gerar `docs/relatorio_tecnico.pdf` e validar que possui **entre 4 e 6 páginas** bem formatadas
+
+#### Trilha 6B — Verificação Manual (API + Frontend)
+- [ ] Subir servidor com `uvicorn src.api.app:app --reload`
+- [ ] Validar interface em `http://127.0.0.1:8000` (empréstimo aprovado, bloqueio por pendência, bloqueio por limite, cálculo de multa nas fronteiras 3, 4, 10, 11 e 35 dias)
+
+#### Fechamento e Entrega
+- [ ] **Commit 9** (`docs: adiciona relatorio tecnico em PDF e evidencias de validacao`)
+- [ ] Conferir histórico Git (`git log --oneline` com >= 5 commits TDD progressivos) e `git status` limpo
+- [ ] Enviar para o GitHub (`git push -u origin main`) em `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz`
