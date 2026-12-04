@@ -2,11 +2,35 @@
 
 from decimal import Decimal
 
+from src.domain.exceptions import (
+    LimiteLivrosExcedidoError,
+    PendenciaFinanceiraError,
+)
 from src.domain.models import PerfilUsuario, ResultadoEmprestimo
 
 
 class CalculadoraEmprestimo:
     """Gerencia elegibilidade de empréstimos (RF01) e cálculo de multas (RF02)."""
+
+    @staticmethod
+    def _validar_perfil(perfil: PerfilUsuario) -> None:
+        if not isinstance(perfil, PerfilUsuario):
+            raise ValueError("Perfil de usuário nulo ou desconhecido.")
+
+    @staticmethod
+    def _validar_inteiro_nao_negativo(valor: int, nome_campo: str) -> None:
+        if isinstance(valor, bool) or not isinstance(valor, int) or valor < 0:
+            raise ValueError(f"{nome_campo} deve ser um número inteiro maior ou igual a zero.")
+
+    @staticmethod
+    def _validar_inteiro_positivo(valor: int, nome_campo: str) -> None:
+        if isinstance(valor, bool) or not isinstance(valor, int) or valor <= 0:
+            raise ValueError(f"{nome_campo} deve ser um número inteiro maior que zero.")
+
+    @staticmethod
+    def _validar_booleano(valor: bool, nome_campo: str) -> None:
+        if not isinstance(valor, bool):
+            raise ValueError(f"{nome_campo} deve ser um valor booleano.")
 
     def validar_emprestimo(
         self,
@@ -16,7 +40,30 @@ class CalculadoraEmprestimo:
         possui_pendencia: bool,
     ) -> ResultadoEmprestimo:
         """Valida se o usuário pode realizar um novo empréstimo e retorna o prazo."""
-        raise NotImplementedError("A ser implementado na Onda 3A (TDD Green).")
+        self._validar_perfil(perfil)
+        self._validar_inteiro_nao_negativo(livros_atuais, "livros_atuais")
+        self._validar_inteiro_positivo(livros_solicitados, "livros_solicitados")
+        self._validar_booleano(possui_pendencia, "possui_pendencia")
+
+        if possui_pendencia:
+            raise PendenciaFinanceiraError(
+                "Empréstimo recusado: usuário possui multa pendente ou livro em atraso."
+            )
+
+        total_livros = livros_atuais + livros_solicitados
+        limite = perfil.limite_livros
+        if total_livros > limite:
+            raise LimiteLivrosExcedidoError(
+                f"Empréstimo recusado: total ({total_livros}) excede o limite de "
+                f"{limite} livros para o perfil {perfil.value}."
+            )
+
+        return ResultadoEmprestimo(
+            elegivel=True,
+            prazo_devolucao_dias=perfil.prazo_devolucao_dias,
+            total_livros_apos_emprestimo=total_livros,
+            limite_perfil=limite,
+        )
 
     def calcular_multa(
         self,
