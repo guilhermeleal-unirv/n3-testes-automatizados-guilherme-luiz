@@ -88,14 +88,14 @@ flowchart TD
 
 ### Onda 2 — TDD Fase RED: Testes Unitários Antes do Código *(2 Trilhas em Paralelo)*
 
-#### Trilha 2A — Testes Unitários RF01 (`tests/test_rf01_emprestimo.py`)
-- [ ] Escrever testes no padrão **AAA (Arrange, Act, Assert)** para elegibilidade e prazos (Graduação 15d, Pós 30d, Professor 45d)
-- [ ] Escrever testes AAA de valores limite (exatamente no limite vs. 1 acima do limite por perfil)
-- [ ] Escrever testes AAA para bloqueio por pendência financeira/atraso (`PendenciaFinanceiraError`)
-- [ ] Escrever testes AAA para bloqueio por limite excedido (`LimiteLivrosExcedidoError`)
-- [ ] Escrever testes AAA para entradas inválidas (`ValueError`: perfil nulo/desconhecido, livros negativos, `livros_solicitados <= 0`, tipos inválidos)
-- [ ] Rodar `pytest tests/test_rf01_emprestimo.py` e confirmar falha esperada (**Red**)
-- [ ] **Commit 2** (`test(rf01): adiciona testes unitarios AAA para elegibilidade e prazo (Red)`)
+#### Trilha 2A — Testes Unitários RF01 (`tests/test_rf01_emprestimo.py`) — **CONCLUÍDA**
+- [x] Escrever testes no padrão **AAA (Arrange, Act, Assert)** para elegibilidade e prazos (Graduação 15d, Pós 30d, Professor 45d) — **Concluída** (por Guilherme)
+- [x] Escrever testes AAA de valores limite (exatamente no limite vs. 1 acima do limite por perfil) — **Concluída** (por Guilherme)
+- [x] Escrever testes AAA para bloqueio por pendência financeira/atraso (`PendenciaFinanceiraError`) — **Concluída** (por Guilherme)
+- [x] Escrever testes AAA para bloqueio por limite excedido (`LimiteLivrosExcedidoError`) — **Concluída** (por Guilherme)
+- [x] Escrever testes AAA para entradas inválidas (`ValueError`: perfil nulo/desconhecido, livros negativos, `livros_solicitados <= 0`, tipos inválidos) — **Concluída** (por Guilherme)
+- [x] Rodar `pytest tests/test_rf01_emprestimo.py` e confirmar falha esperada (**Red**) — **Concluída** (38 testes coletados, 38 falhas esperadas por `NotImplementedError`)
+- [x] **Commit 2** (`test(rf01): adiciona testes unitarios AAA para elegibilidade e prazo (Red)`) — **Concluída** (branch `test/onda2a-rf01-red`)
 
 #### Trilha 2B — Testes Unitários RF02 (`tests/test_rf02_multa.py`)
 - [ ] Escrever testes AAA para isenção (0 e 3 dias → `Decimal("0.00")`)
@@ -185,8 +185,8 @@ flowchart TD
 | **Onda 0** — Setup & Git | Guilherme | `main` | **Concluída** | `444a3ed`, `f2d95b3` | `.venv`, `requirements.txt`, `pyproject.toml`, `.gitignore`, `README.md` e push inicial |
 | **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `2d626c5` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
 | **Onda 1B** — Contratos de Domínio | Guilherme | `main` | **Concluída** | `c5338d5` | `src/domain/models.py`, `exceptions.py` e stub `calculadora_emprestimo.py` com `NotImplementedError` para TDD Red |
-| **Onda 1C** — Frontend Estático | Guilherme | `main` | **Concluída** | _próximo commit_ | `static/index.html`, `styles.css` e `app.js` integrados aos endpoints RF01 e RF02 |
-| **Onda 2A** — TDD Red RF01 | _A definir_ | `test/onda2a-rf01-red` | Pendente | — | — |
+| **Onda 1C** — Frontend Estático | Guilherme | `main` | **Concluída** | `731312b` | `static/index.html`, `styles.css` e `app.js` integrados aos endpoints RF01 e RF02 |
+| **Onda 2A** — TDD Red RF01 | Guilherme | `test/onda2a-rf01-red` | **Concluída** | _commit da branch_ | `tests/test_rf01_emprestimo.py`: 38 casos AAA cobrindo EP (CT-01..13) e BVA (BVA-01..17), TDD Red validado |
 | **Onda 2B** — TDD Red RF02 | _A definir_ | `test/onda2b-rf02-red` | Pendente | — | — |
 | **Onda 3A** — TDD Green RF01 | _A definir_ | `feat/onda3a-rf01-green` | Pendente | — | — |
 | **Onda 3B** — TDD Green RF02 | _A definir_ | `feat/onda3b-rf02-green` | Pendente | — | — |
