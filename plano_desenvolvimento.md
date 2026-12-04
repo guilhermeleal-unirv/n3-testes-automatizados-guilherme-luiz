@@ -74,10 +74,10 @@ flowchart TD
 - [x] Definir tabela de **Análise do Valor Limite (BVA)** para RF01 (Graduação: 2/3/4; Pós: 4/5/6; Professor: 9/10/11; entradas: -1/0/1) — **Concluída** (BVA-01..BVA-17)
 - [x] Definir tabela de **Análise do Valor Limite (BVA)** para RF02 (dias: -1, 0, 3, 4, 10, 11, 34, 35 [teto exato R$ 150,00], 36) — **Concluída** (BVA-20..BVA-28; 34d → R$ 145,00, 35d → R$ 150,00, 36d → R$ 150,00)
 
-#### Trilha 1B — Contratos de Domínio (`src/domain/`)
-- [ ] Criar `src/domain/models.py` com `PerfilUsuario(Enum)` (`GRADUACAO`, `POS_GRADUACAO`, `PROFESSOR`) e `ResultadoEmprestimo`
-- [ ] Criar `src/domain/exceptions.py` com `RegraNegocioError`, `PendenciaFinanceiraError` e `LimiteLivrosExcedidoError`
-- [ ] Criar esqueleto inicial de `src/domain/calculadora_emprestimo.py` com as assinaturas de `validar_emprestimo` e `calcular_multa` lançando `NotImplementedError` (para o ciclo TDD Red)
+#### Trilha 1B — Contratos de Domínio (`src/domain/`) — **CONCLUÍDA**
+- [x] Criar `src/domain/models.py` com `PerfilUsuario(Enum)` (`GRADUACAO`, `POS_GRADUACAO`, `PROFESSOR`) e `ResultadoEmprestimo` — **Concluída** (por Guilherme)
+- [x] Criar `src/domain/exceptions.py` com `RegraNegocioError`, `PendenciaFinanceiraError` e `LimiteLivrosExcedidoError` — **Concluída** (por Guilherme)
+- [x] Criar esqueleto inicial de `src/domain/calculadora_emprestimo.py` com as assinaturas de `validar_emprestimo` e `calcular_multa` lançando `NotImplementedError` (para o ciclo TDD Red) — **Concluída** (por Guilherme)
 
 #### Trilha 1C — Frontend Estático (`static/`)
 - [ ] Criar `static/index.html` com formulários para RF01 (Validador de Empréstimo) e RF02 (Calculadora de Multa)
@@ -184,7 +184,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Onda 0** — Setup & Git | Guilherme | `main` | **Concluída** | `444a3ed`, `f2d95b3` | `.venv`, `requirements.txt`, `pyproject.toml`, `.gitignore`, `README.md` e push inicial |
 | **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `2d626c5` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
-| **Onda 1B** — Contratos de Domínio | _A definir_ | `feat/onda1b-contratos` | Pendente | — | — |
+| **Onda 1B** — Contratos de Domínio | Guilherme | `main` | **Concluída** | _próximo commit_ | `src/domain/models.py`, `exceptions.py` e stub `calculadora_emprestimo.py` com `NotImplementedError` para TDD Red |
 | **Onda 1C** — Frontend Estático | _A definir_ | `feat/onda1c-frontend` | Pendente | — | — |
 | **Onda 2A** — TDD Red RF01 | _A definir_ | `test/onda2a-rf01-red` | Pendente | — | — |
 | **Onda 2B** — TDD Red RF02 | _A definir_ | `test/onda2b-rf02-red` | Pendente | — | — |
