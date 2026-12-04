@@ -183,7 +183,7 @@ flowchart TD
 | Onda / Trilha | Responsável | Branch | Status | Commit(s) | Observações / Detalhes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Onda 0** — Setup & Git | Guilherme | `main` | **Concluída** | `444a3ed`, `f2d95b3` | `.venv`, `requirements.txt`, `pyproject.toml`, `.gitignore`, `README.md` e push inicial |
-| **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `HASH_PENDENTE` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
+| **Onda 1A** — Casos de Teste (EP/BVA) | Luiz Felipe | `docs/onda1a-casos-teste` | **Concluída** | `2d626c5` | `docs/casos_de_teste.md`: EP RF01 (CV-01..07/CI-01..09) e RF02 (CV-08..12/CI-10..13); BVA RF01 (limites 2/3/4, 4/5/6, 9/10/11 e entradas -1/0/1) e RF02 (-1, 0, 3, 4, 10, 11, 34, 35 [teto R$ 150,00], 36) |
 | **Onda 1B** — Contratos de Domínio | _A definir_ | `feat/onda1b-contratos` | Pendente | — | — |
 | **Onda 1C** — Frontend Estático | _A definir_ | `feat/onda1c-frontend` | Pendente | — | — |
 | **Onda 2A** — TDD Red RF01 | _A definir_ | `test/onda2a-rf01-red` | Pendente | — | — |
