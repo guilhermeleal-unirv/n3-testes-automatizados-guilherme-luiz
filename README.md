@@ -52,7 +52,10 @@ pip install -r requirements.txt
 > 1. Leia [`requisitos.txt`](requisitos.txt) e [`plano_desenvolvimento.md`](plano_desenvolvimento.md) por completo antes de iniciar sua trilha.
 > 2. Sempre faça `git pull origin main` antes de criar sua branch ou iniciar uma nova onda.
 > 3. **Respeite estritamente o TDD**: para `CalculadoraEmprestimo`, escreva os testes unitários no padrão **AAA (Arrange, Act, Assert)** **antes** do código de produção, faça um commit da fase **Red** e só depois implemente o código e faça o commit da fase **Green**.
-> 4. **Commits progressivos obrigatórios**: o trabalho exige histórico Git com **no mínimo 5 commits progressivos** (o plano prevê 9 commits). **A cada onda ou tarefa concluída**, marque os itens concluídos (`[x]`) em [`plano_desenvolvimento.md`](plano_desenvolvimento.md) e faça um commit específico descrevendo exatamente o avanço.
+> 4. **Commits progressivos e atualização do plano (obrigatório)**: o trabalho exige histórico Git com **no mínimo 5 commits progressivos** (o plano prevê 9 commits). **Após concluir cada tarefa ou onda**, você **DEVE**:
+>    - Marcar cada item concluído de `[ ]` para `[x]` em [`plano_desenvolvimento.md`](plano_desenvolvimento.md), adicionando `— **Concluída**` e eventuais detalhes técnicos relevantes (ex.: cobertura atingida, decisões adotadas, evidências geradas);
+>    - Atualizar a tabela **Registro de Execução das Ondas** no final de [`plano_desenvolvimento.md`](plano_desenvolvimento.md) com o responsável, branch, status (`Concluída`), hash do commit e observações;
+>    - Incluir `plano_desenvolvimento.md` no commit correspondente e enviar com `git push`.
 > 5. **Nunca commite código com mutantes ativos**: na Onda 5, aplique 1 mutante por vez, registre o resultado em `docs/evidencias/mutantes.md` e **reverta o arquivo de produção imediatamente** antes de passar ao próximo mutante.
 
 ### Como dividir as ondas em paralelo (sem conflitos)

@@ -6,6 +6,17 @@
 
 ---
 
+## Protocolo Obrigatório de Atualização do Plano
+
+Sempre que uma **tarefa** ou **onda** for concluída, **antes de finalizar o commit**, atualize este arquivo seguindo o padrão:
+
+1. **Marcar a caixa de seleção**: altere `- [ ]` para `- [x]`.
+2. **Registrar o status e detalhes inline** (quando relevante): adicione ao final do item `— **Concluída** (por <Nome>, commit <hash curto> ou detalhe técnico importante)`.
+3. **Atualizar a tabela [Registro de Execução das Ondas](#registro-de-execução-das-ondas)** no final deste documento com a onda/trilha, responsável, branch, status (`Em andamento` / `Concluída`), commit(s) e observações/evidências geradas.
+4. **Incluir `plano_desenvolvimento.md` no mesmo commit** da entrega (ou em commit logo após) e enviar com `git push`.
+
+---
+
 ## Mapa de Execução em Paralelo (Ondas)
 
 ```mermaid
@@ -46,12 +57,12 @@ flowchart TD
 
 ## Checklist de Tarefas por Onda
 
-### Onda 0 — Setup do Projeto e Repositório Git *(Sequencial — Base)*
-- [x] Inicializar repositório Git (`git init -b main`) e configurar `remote origin` para `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz.git`
-- [x] Criar ambiente virtual Python (`.venv`)
-- [x] Criar `.gitignore`, `requirements.txt` (`fastapi`, `uvicorn[standard]`, `httpx`, `pytest`, `pytest-cov`, `pylint`, `ruff`, `radon`) e `pyproject.toml`
-- [x] Instalar dependências na `.venv`
-- [x] **Commit 1** (`chore: inicializa estrutura do projeto e configuracoes de qualidade`)
+### Onda 0 — Setup do Projeto e Repositório Git *(Sequencial — Base)* — **CONCLUÍDA**
+- [x] Inicializar repositório Git (`git init -b main`) e configurar `remote origin` para `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz.git` — **Concluída**
+- [x] Criar ambiente virtual Python (`.venv`) — **Concluída**
+- [x] Criar `.gitignore`, `requirements.txt` (`fastapi`, `uvicorn[standard]`, `httpx`, `pytest`, `pytest-cov`, `pylint`, `ruff`, `radon`) e `pyproject.toml` — **Concluída**
+- [x] Instalar dependências na `.venv` — **Concluída**
+- [x] **Commit 1** (`chore: inicializa estrutura do projeto e configuracoes de qualidade`) — **Concluída** (`444a3ed` + `README.md` em `f2d95b3`)
 
 ---
 
@@ -164,3 +175,22 @@ flowchart TD
 - [ ] **Commit 9** (`docs: adiciona relatorio tecnico em PDF e evidencias de validacao`)
 - [ ] Conferir histórico Git (`git log --oneline` com >= 5 commits TDD progressivos) e `git status` limpo
 - [ ] Enviar para o GitHub (`git push -u origin main`) em `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz`
+
+---
+
+## Registro de Execução das Ondas
+
+| Onda / Trilha | Responsável | Branch | Status | Commit(s) | Observações / Detalhes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Onda 0** — Setup & Git | Guilherme | `main` | **Concluída** | `444a3ed`, `f2d95b3` | `.venv`, `requirements.txt`, `pyproject.toml`, `.gitignore`, `README.md` e push inicial |
+| **Onda 1A** — Casos de Teste (EP/BVA) | _A definir_ | `docs/onda1a-casos-teste` | Pendente | — | — |
+| **Onda 1B** — Contratos de Domínio | _A definir_ | `feat/onda1b-contratos` | Pendente | — | — |
+| **Onda 1C** — Frontend Estático | _A definir_ | `feat/onda1c-frontend` | Pendente | — | — |
+| **Onda 2A** — TDD Red RF01 | _A definir_ | `test/onda2a-rf01-red` | Pendente | — | — |
+| **Onda 2B** — TDD Red RF02 | _A definir_ | `test/onda2b-rf02-red` | Pendente | — | — |
+| **Onda 3A** — TDD Green RF01 | _A definir_ | `feat/onda3a-rf01-green` | Pendente | — | — |
+| **Onda 3B** — TDD Green RF02 | _A definir_ | `feat/onda3b-rf02-green` | Pendente | — | — |
+| **Onda 3C** — API FastAPI + Testes API | _A definir_ | `feat/onda3c-api-fastapi` | Pendente | — | — |
+| **Onda 4A/4B** — Cobertura & Estática | _A definir_ | `refactor/onda4-qualidade` | Pendente | — | — |
+| **Onda 5** — Análise de Mutantes | _A definir_ | `docs/onda5-mutantes` | Pendente | — | — |
+| **Onda 6A/6B** — PDF & Validação E2E | _A definir_ | `docs/onda6-relatorio-pdf` | Pendente | — | — |
