@@ -120,12 +120,12 @@ flowchart TD
 - [x] Rodar `pytest tests/test_rf02_multa.py` até 100% passar (**Green**) — **Concluída** (63/63 testes passando: 38 RF01 + 25 RF02)
 - [x] **Commit 5** (`feat(rf02): implementa calcular_multa com faixas progressivas e teto (Green)`) — **Concluída** (branch `feat/onda3ab-calculadora-green`)
 
-#### Trilha 3C — Camada FastAPI e Testes de Integração (`src/api/` e `tests/test_api.py`)
-- [ ] Criar `src/api/schemas.py` com modelos Pydantic de entrada e saída
-- [ ] Criar `src/api/app.py` com `POST /api/emprestimos/validar`, `POST /api/multas/calcular`, `GET /health` e serviço de arquivos estáticos (`/` e `/static`)
-- [ ] Criar `tests/test_api.py` usando `TestClient` (sucesso, bloqueios de regra de negócio e erros de validação)
-- [ ] Rodar `pytest` completo e confirmar todos os testes passando
-- [ ] **Commit 6** (`feat(api): adiciona API FastAPI, frontend estatico e testes de integracao`)
+#### Trilha 3C — Camada FastAPI e Testes de Integração (`src/api/` e `tests/test_api.py`) — **CONCLUÍDA**
+- [x] Criar `src/api/schemas.py` com modelos Pydantic de entrada e saída — **Concluída**
+- [x] Criar `src/api/app.py` com `POST /api/emprestimos/validar`, `POST /api/multas/calcular`, `GET /health` e serviço de arquivos estáticos (`/` e `/static`) — **Concluída**
+- [x] Criar `tests/test_api.py` usando `TestClient` (sucesso, bloqueios de regra de negócio e erros de validação) — **Concluída** (21 casos de integração AAA)
+- [x] Rodar `pytest` completo e confirmar todos os testes passando — **Concluída** (84/84 testes passando: 38 RF01 + 25 RF02 + 21 API)
+- [x] **Commit 6** (`feat(api): adiciona API FastAPI, frontend estatico e testes de integracao`) — **Concluída** (`feat/trilha-a-api-e-mutantes`)
 
 ---
 
@@ -190,7 +190,7 @@ flowchart TD
 | **Onda 2B** — TDD Red RF02 | Luiz Felipe | `test/onda2b-rf02-red` | **Concluída** | _commit da branch_ | `tests/test_rf02_multa.py`: 25 casos AAA cobrindo EP (CT-20..27) e BVA (BVA-20..28 + 100 dias), TDD Red validado (`NotImplementedError`) |
 | **Onda 3A** — TDD Green RF01 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | `c8b8989` | `validar_emprestimo` implementado com 38/38 testes passando |
 | **Onda 3B** — TDD Green RF02 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | _commit da branch_ | `calcular_multa` implementado com `Decimal` e teto R$ 150,00; suíte completa 63/63 passando |
-| **Onda 3C** — API FastAPI + Testes API | _A definir_ | `feat/onda3c-api-fastapi` | Pendente | — | — |
+| **Onda 3C** — API FastAPI + Testes API | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | _próximo commit_ | `src/api/schemas.py`, `src/api/app.py` e `tests/test_api.py` (21 testes; suíte 84/84 verde; ruff e pylint 10/10) |
 | **Onda 4A/4B** — Cobertura & Estática | _A definir_ | `refactor/onda4-qualidade` | Pendente | — | — |
 | **Onda 5** — Análise de Mutantes | _A definir_ | `docs/onda5-mutantes` | Pendente | — | — |
 | **Onda 6A/6B** — PDF & Validação E2E | _A definir_ | `docs/onda6-relatorio-pdf` | Pendente | — | — |
