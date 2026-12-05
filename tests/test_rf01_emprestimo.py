@@ -21,13 +21,15 @@ class TestRF01ElegibilidadeEPrazo:
             (PerfilUsuario.GRADUACAO, 1, 1, 15, 3),
             (PerfilUsuario.POS_GRADUACAO, 2, 2, 30, 5),
             (PerfilUsuario.PROFESSOR, 5, 3, 45, 10),
-            # BVA limites (limite - 1 e limite exato): BVA-01, BVA-02, BVA-04, BVA-05, BVA-07, BVA-08
+            # BVA limites (limite - 1 e limite exato):
+            # BVA-01, BVA-02, BVA-04, BVA-05, BVA-07, BVA-08
             (PerfilUsuario.GRADUACAO, 2, 1, 15, 3),
             (PerfilUsuario.POS_GRADUACAO, 3, 1, 30, 5),
             (PerfilUsuario.POS_GRADUACAO, 4, 1, 30, 5),
             (PerfilUsuario.PROFESSOR, 8, 1, 45, 10),
             (PerfilUsuario.PROFESSOR, 9, 1, 45, 10),
-            # BVA limite exato apenas com solicitados e mínimos válidos: BVA-10, BVA-13, BVA-14, BVA-17
+            # BVA limite exato apenas com solicitados e mínimos válidos:
+            # BVA-10, BVA-13, BVA-14, BVA-17
             (PerfilUsuario.GRADUACAO, 0, 3, 15, 3),
             (PerfilUsuario.GRADUACAO, 0, 1, 15, 3),
         ],
@@ -40,6 +42,7 @@ class TestRF01ElegibilidadeEPrazo:
         prazo_esperado: int,
         limite_esperado: int,
     ) -> None:
+        """Valida aprovação e prazo de devolução para entradas válidas e limites exatos."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -76,6 +79,7 @@ class TestRF01ElegibilidadeEPrazo:
         livros_atuais: int,
         livros_solicitados: int,
     ) -> None:
+        """Valida recusa por LimiteLivrosExcedidoError ao ultrapassar o limite do perfil."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -104,6 +108,7 @@ class TestRF01ElegibilidadeEPrazo:
         livros_atuais: int,
         livros_solicitados: int,
     ) -> None:
+        """Valida recusa por PendenciaFinanceiraError quando há pendência ativa."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -127,6 +132,7 @@ class TestRF01ElegibilidadeEPrazo:
         ],
     )
     def test_deve_lancar_value_error_para_perfil_invalido(self, perfil_invalido: object) -> None:
+        """Valida ValueError para perfis nulos, desconhecidos ou de tipo inválido."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -154,6 +160,7 @@ class TestRF01ElegibilidadeEPrazo:
     def test_deve_lancar_value_error_para_livros_atuais_invalido(
         self, livros_atuais_invalido: object
     ) -> None:
+        """Valida ValueError para livros_atuais negativo ou com tipo não inteiro."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -181,6 +188,7 @@ class TestRF01ElegibilidadeEPrazo:
     def test_deve_lancar_value_error_para_livros_solicitados_invalido(
         self, livros_solicitados_invalido: object
     ) -> None:
+        """Valida ValueError para livros_solicitados menor ou igual a zero ou tipo inválido."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -206,6 +214,7 @@ class TestRF01ElegibilidadeEPrazo:
     def test_deve_lancar_value_error_para_possui_pendencia_invalido(
         self, pendencia_invalida: object
     ) -> None:
+        """Valida ValueError quando possui_pendencia não é booleano."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 

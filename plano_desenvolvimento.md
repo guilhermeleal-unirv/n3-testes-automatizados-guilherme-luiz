@@ -137,11 +137,11 @@ flowchart TD
 - [x] Salvar evidências (saída de terminal + relatório HTML/print em `docs/evidencias/`) — **Concluída** (`docs/evidencias/cobertura_terminal.txt`)
 - [x] **Commit 7** (`test: registra evidencias de cobertura de linhas e ramos 100%`) — **Concluída**
 
-#### Trilha 4B — Análise Estática ("Antes x Depois") e Refatoração
-- [ ] Executar `pylint src tests`, `ruff check src tests` e `radon cc src -s` e salvar log **ANTES** em `docs/evidencias/analise_estatica_antes.txt`
-- [ ] Refatorar código-fonte e testes para corrigir todos os apontamentos (code smells, complexidade ciclomática, nomenclatura, docstrings)
-- [ ] Re-executar `pylint`, `ruff`, `radon` e `pytest` e salvar log **DEPOIS** em `docs/evidencias/analise_estatica_depois.txt`
-- [ ] **Commit 8** (`refactor: corrige apontamentos da analise estatica (pylint, ruff e radon)`)
+#### Trilha 4B — Análise Estática ("Antes x Depois") e Refatoração — **CONCLUÍDA**
+- [x] Executar `pylint src tests`, `ruff check src tests` e `radon cc src -s` e salvar log **ANTES** em `docs/evidencias/analise_estatica_antes.txt` — **Concluída** (Pylint `9.29/10`, Ruff `2 erros E501`, Radon `A 1.69`)
+- [x] Refatorar código-fonte e testes para corrigir todos os apontamentos (code smells, complexidade ciclomática, nomenclatura, docstrings) — **Concluída** (linhas longas quebradas e 15 docstrings adicionadas em `tests/test_rf01_emprestimo.py` e `tests/test_rf02_multa.py`)
+- [x] Re-executar `pylint`, `ruff`, `radon` e `pytest` e salvar log **DEPOIS** em `docs/evidencias/analise_estatica_depois.txt` — **Concluída** (Pylint `10.00/10`, Ruff `0 erros`, Radon `A 1.69`, `84/84` passando)
+- [x] **Commit 8** (`refactor: corrige apontamentos da analise estatica (pylint, ruff e radon)`) — **Concluída**
 
 ---
 
@@ -191,7 +191,7 @@ flowchart TD
 | **Onda 3A** — TDD Green RF01 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | `c8b8989` | `validar_emprestimo` implementado com 38/38 testes passando |
 | **Onda 3B** — TDD Green RF02 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | _commit da branch_ | `calcular_multa` implementado com `Decimal` e teto R$ 150,00; suíte completa 63/63 passando |
 | **Onda 3C** — API FastAPI + Testes API | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | `2104d09` | `src/api/schemas.py`, `src/api/app.py` e `tests/test_api.py` (21 testes; suíte 84/84 verde; ruff e pylint 10/10) |
-| **Onda 4A/4B** — Cobertura & Estática | _A definir_ | `refactor/onda4-qualidade` | Pendente | — | — |
+| **Onda 4A/4B** — Cobertura & Estática | Guilherme | `main` | **Concluída** | `4e776a6`, _commit atual_ | Cobertura 100% linhas (123/123) e 100% ramos (20/20); Pylint `9.29/10` → `10.00/10`, Ruff `2` → `0` erros, Radon `A (1.69)` |
 | **Onda 5** — Análise de Mutantes | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | `f91209b` | `docs/evidencias/mutantes.md`: 3/3 mutantes mortos (100%), reversões verificadas, `git diff src/domain/` vazio e 84/84 verde |
 | **Onda 6A** — Relatório Técnico PDF | _A definir_ | `docs/onda6-relatorio-pdf` | Pendente | — | — |
 | **Onda 6B** — Validação E2E (API + Frontend) | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | _próximo commit_ | Servidor `uvicorn src.api.app:app` validado em HTTP real: `/`, `/static/*`, `/health`, aprovado, pendência (400), limite (400) e multas (3, 4, 10, 11, 35 dias) |

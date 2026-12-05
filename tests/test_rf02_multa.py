@@ -24,6 +24,7 @@ class TestRF02CalculoMulta:
     def test_deve_isentar_multa_quando_atraso_ate_3_dias(
         self, dias_atraso: int, multa_esperada: Decimal
     ) -> None:
+        """Valida isenção total (R$ 0,00) para atrasos de 0 a 3 dias."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -50,6 +51,7 @@ class TestRF02CalculoMulta:
     def test_deve_cobrar_2_50_por_dia_quando_atraso_entre_4_e_10_dias(
         self, dias_atraso: int, multa_esperada: Decimal
     ) -> None:
+        """Valida cobrança de R$ 2,50/dia para atrasos entre 4 e 10 dias."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -75,6 +77,7 @@ class TestRF02CalculoMulta:
     def test_deve_cobrar_progressivo_quando_atraso_acima_de_10_dias(
         self, dias_atraso: int, multa_esperada: Decimal
     ) -> None:
+        """Valida cobrança progressiva acima de 10 dias até o limite inferior ao teto."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -96,6 +99,7 @@ class TestRF02CalculoMulta:
         ],
     )
     def test_deve_limitar_multa_ao_teto_de_150_reais(self, dias_atraso: int) -> None:
+        """Valida aplicação do teto máximo de R$ 150,00 a partir de 35 dias."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
         teto = Decimal("150.00")
@@ -110,6 +114,7 @@ class TestRF02CalculoMulta:
 
     @pytest.mark.parametrize("perfil", list(PerfilUsuario))
     def test_perfil_valido_nao_altera_valor_da_multa(self, perfil: PerfilUsuario) -> None:
+        """Valida que qualquer perfil válido produz o mesmo valor de multa."""
         # Arrange (CV-12)
         calculadora = CalculadoraEmprestimo()
 
@@ -127,6 +132,7 @@ class TestRF02CalculoMulta:
         ],
     )
     def test_deve_lancar_value_error_quando_dias_negativos(self, dias_atraso: int) -> None:
+        """Valida ValueError para dias de atraso negativos."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -146,6 +152,7 @@ class TestRF02CalculoMulta:
     def test_deve_lancar_value_error_quando_dias_com_tipo_invalido(
         self, dias_atraso: object
     ) -> None:
+        """Valida ValueError quando dias_atraso possui tipo não inteiro."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 
@@ -165,6 +172,7 @@ class TestRF02CalculoMulta:
         ],
     )
     def test_deve_lancar_value_error_quando_perfil_invalido(self, perfil: object) -> None:
+        """Valida ValueError quando o perfil informado é nulo ou desconhecido."""
         # Arrange
         calculadora = CalculadoraEmprestimo()
 

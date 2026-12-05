@@ -1,0 +1,44 @@
+﻿=== RUFF CHECK (DEPOIS) ===
+All checks passed!
+
+=== PYLINT (DEPOIS) ===
+
+-------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 9.29/10, +0.71)
+
+
+=== RADON COMPLEXIDADE CICLOMATICA (DEPOIS) ===
+src\api\app.py
+    F 37:0 _descrever_faixa_multa - A (3)
+    F 48:0 regra_negocio_exception_handler - A (1)
+    F 56:0 value_error_exception_handler - A (1)
+    F 62:0 serve_frontend - A (1)
+    F 68:0 healthcheck - A (1)
+    F 74:0 validar_emprestimo_endpoint - A (1)
+    F 91:0 calcular_multa_endpoint - A (1)
+src\api\schemas.py
+    C 8:0 EmprestimoRequest - A (1)
+    C 20:0 EmprestimoResponse - A (1)
+    C 29:0 MultaRequest - A (1)
+    C 36:0 MultaResponse - A (1)
+    C 44:0 HealthResponse - A (1)
+src\domain\calculadora_emprestimo.py
+    C 12:0 CalculadoraEmprestimo - A (4)
+    M 27:4 CalculadoraEmprestimo._validar_inteiro_nao_negativo - A (4)
+    M 32:4 CalculadoraEmprestimo._validar_inteiro_positivo - A (4)
+    M 41:4 CalculadoraEmprestimo.validar_emprestimo - A (3)
+    M 74:4 CalculadoraEmprestimo.calcular_multa - A (3)
+    M 22:4 CalculadoraEmprestimo._validar_perfil - A (2)
+    M 37:4 CalculadoraEmprestimo._validar_booleano - A (2)
+src\domain\exceptions.py
+    C 4:0 RegraNegocioError - A (1)
+    C 8:0 PendenciaFinanceiraError - A (1)
+    C 12:0 LimiteLivrosExcedidoError - A (1)
+src\domain\models.py
+    C 7:0 PerfilUsuario - A (2)
+    M 15:4 PerfilUsuario.limite_livros - A (1)
+    M 25:4 PerfilUsuario.prazo_devolucao_dias - A (1)
+    C 36:0 ResultadoEmprestimo - A (1)
+
+26 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.6923076923076923)
