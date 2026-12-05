@@ -145,13 +145,13 @@ flowchart TD
 
 ---
 
-### Onda 5 — Análise de Mutantes *(Sequencial — 1 Mutante por Vez)*
-- [ ] **Mutante 1** (Operador relacional em RF01): alterar `total_livros > limite` → `total_livros >= limite`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
-- [ ] **Mutante 2** (Constante financeira em RF02): alterar `TETO_MULTA = Decimal("150.00")` → `Decimal("140.00")`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
-- [ ] **Mutante 3** (Fronteira de faixa em RF02): alterar `dias_atraso <= 3` → `dias_atraso < 3`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter**
-- [ ] Caso algum mutante sobreviva, adicionar teste para matá-lo e registrar o ajuste
-- [ ] Confirmar `git diff` vazio (nenhuma mutação residual) e suíte 100% verde
-- [ ] Salvar evidências em `docs/evidencias/mutantes.md`
+### Onda 5 — Análise de Mutantes *(Sequencial — 1 Mutante por Vez)* — **CONCLUÍDA**
+- [x] **Mutante 1** (Operador relacional em RF01): alterar `total_livros > limite` → `total_livros >= limite`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter** — **Concluída** (**Morto**: 7 testes falharam, 77 passaram)
+- [x] **Mutante 2** (Constante financeira em RF02): alterar `TETO_MULTA = Decimal("150.00")` → `Decimal("140.00")`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter** — **Concluída** (**Morto**: 8 testes falharam, 76 passaram)
+- [x] **Mutante 3** (Fronteira de faixa em RF02): alterar `dias_atraso <= 3` → `dias_atraso < 3`, rodar `pytest`, registrar resultado (`Morto`/`Sobrevivente`) e **reverter** — **Concluída** (**Morto**: 2 testes falharam, 82 passaram)
+- [x] Caso algum mutante sobreviva, adicionar teste para matá-lo e registrar o ajuste — **Concluída** (nenhum mutante sobreviveu; 3/3 mortos — 100%)
+- [x] Confirmar `git diff` vazio (nenhuma mutação residual) e suíte 100% verde — **Concluída** (`git diff src/domain/` vazio; `84/84` testes passando)
+- [x] Salvar evidências em `docs/evidencias/mutantes.md` — **Concluída**
 
 ---
 
@@ -190,7 +190,7 @@ flowchart TD
 | **Onda 2B** — TDD Red RF02 | Luiz Felipe | `test/onda2b-rf02-red` | **Concluída** | _commit da branch_ | `tests/test_rf02_multa.py`: 25 casos AAA cobrindo EP (CT-20..27) e BVA (BVA-20..28 + 100 dias), TDD Red validado (`NotImplementedError`) |
 | **Onda 3A** — TDD Green RF01 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | `c8b8989` | `validar_emprestimo` implementado com 38/38 testes passando |
 | **Onda 3B** — TDD Green RF02 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | _commit da branch_ | `calcular_multa` implementado com `Decimal` e teto R$ 150,00; suíte completa 63/63 passando |
-| **Onda 3C** — API FastAPI + Testes API | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | _próximo commit_ | `src/api/schemas.py`, `src/api/app.py` e `tests/test_api.py` (21 testes; suíte 84/84 verde; ruff e pylint 10/10) |
+| **Onda 3C** — API FastAPI + Testes API | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | `2104d09` | `src/api/schemas.py`, `src/api/app.py` e `tests/test_api.py` (21 testes; suíte 84/84 verde; ruff e pylint 10/10) |
 | **Onda 4A/4B** — Cobertura & Estática | _A definir_ | `refactor/onda4-qualidade` | Pendente | — | — |
-| **Onda 5** — Análise de Mutantes | _A definir_ | `docs/onda5-mutantes` | Pendente | — | — |
+| **Onda 5** — Análise de Mutantes | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | _próximo commit_ | `docs/evidencias/mutantes.md`: 3/3 mutantes mortos (100%), reversões verificadas, `git diff src/domain/` vazio e 84/84 verde |
 | **Onda 6A/6B** — PDF & Validação E2E | _A definir_ | `docs/onda6-relatorio-pdf` | Pendente | — | — |
