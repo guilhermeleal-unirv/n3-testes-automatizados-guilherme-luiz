@@ -131,11 +131,11 @@ flowchart TD
 
 ### Onda 4 — Cobertura de Código e Análise Estática *(Sequencial com Evidências)*
 
-#### Trilha 4A — Cobertura de Instruções (Linhas) e Ramos (Decisões)
-- [ ] Executar `pytest --cov=src --cov-branch --cov-report=term-missing --cov-report=html`
-- [ ] Verificar se algum ramo não foi exercitado e criar testes complementares até atingir **>= 90% de cobertura de ramos** (meta: ~100% em `src/domain/`)
-- [ ] Salvar evidências (saída de terminal + relatório HTML/print em `docs/evidencias/`)
-- [ ] **Commit 7** (`test: complementa testes para atingir >= 90% de cobertura de ramos`)
+#### Trilha 4A — Cobertura de Instruções (Linhas) e Ramos (Decisões) — **CONCLUÍDA**
+- [x] Executar `pytest --cov=src --cov-branch --cov-report=term-missing --cov-report=html` — **Concluída** (por Guilherme)
+- [x] Verificar se algum ramo não foi exercitado e criar testes complementares até atingir **>= 90% de cobertura de ramos** (meta: ~100% em `src/domain/`) — **Concluída** (**100,00%** de linhas [123/123] e **100,00%** de ramos [20/20] em `src/`)
+- [x] Salvar evidências (saída de terminal + relatório HTML/print em `docs/evidencias/`) — **Concluída** (`docs/evidencias/cobertura_terminal.txt`)
+- [x] **Commit 7** (`test: registra evidencias de cobertura de linhas e ramos 100%`) — **Concluída**
 
 #### Trilha 4B — Análise Estática ("Antes x Depois") e Refatoração
 - [ ] Executar `pylint src tests`, `ruff check src tests` e `radon cc src -s` e salvar log **ANTES** em `docs/evidencias/analise_estatica_antes.txt`
