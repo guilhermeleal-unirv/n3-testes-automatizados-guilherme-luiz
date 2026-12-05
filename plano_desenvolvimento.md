@@ -157,23 +157,23 @@ flowchart TD
 
 ### Onda 6 — Relatório Técnico PDF, Verificação E2E e Entrega *(2 Trilhas em Paralelo → Push)*
 
-#### Trilha 6A — Relatório Técnico em PDF (4 a 6 páginas)
-- [ ] Redigir o **parecer técnico** (1 a 2 parágrafos) sobre por que 100% de cobertura não garante ausência de defeitos e como o Princípio de Pareto (80-20) orienta o esforço de testes
-- [ ] Montar `docs/relatorio_tecnico.html` reunindo:
+#### Trilha 6A — Relatório Técnico em PDF (4 a 6 páginas) — **CONCLUÍDA**
+- [x] Redigir o **parecer técnico** (1 a 2 parágrafos) sobre por que 100% de cobertura não garante ausência de defeitos e como o Princípio de Pareto (80-20) orienta o esforço de testes — **Concluída** (por Guilherme)
+- [x] Montar `docs/relatorio_tecnico.html` reunindo: — **Concluída** (por Guilherme)
   - Tabelas completas de Partição de Equivalência e BVA
   - Evidências da execução dos testes e cobertura de linhas/ramos (>= 90%)
   - Tabela de Análise de Mutação (3 mutantes)
   - Evidências "Antes x Depois" da Análise Estática
   - Parecer técnico final
-- [ ] Gerar `docs/relatorio_tecnico.pdf` e validar que possui **entre 4 e 6 páginas** bem formatadas
+- [x] Gerar `docs/relatorio_tecnico.pdf` e validar que possui **entre 4 e 6 páginas** bem formatadas — **Concluída** (`docs/relatorio_tecnico.pdf`, **5 páginas exatas**, 396 KB)
 
 #### Trilha 6B — Verificação Manual (API + Frontend) — **CONCLUÍDA**
 - [x] Subir servidor com `uvicorn src.api.app:app --reload` — **Concluída** (servidor `uvicorn src.api.app:app` validado em execução real)
 - [x] Validar interface em `http://127.0.0.1:8000` (empréstimo aprovado, bloqueio por pendência, bloqueio por limite, cálculo de multa nas fronteiras 3, 4, 10, 11 e 35 dias) — **Concluída** (`/`, `/static/app.js`, `/static/styles.css`, `/health` e todos os cenários RF01/RF02 validados via HTTP)
 
-#### Fechamento e Entrega
-- [ ] **Commit 9** (`docs: adiciona relatorio tecnico em PDF e evidencias de validacao`)
-- [ ] Conferir histórico Git (`git log --oneline` com >= 5 commits TDD progressivos) e `git status` limpo
+#### Fechamento e Entrega — **CONCLUÍDA**
+- [x] **Commit 9** (`docs: adiciona relatorio tecnico em PDF e evidencias de validacao`) — **Concluída**
+- [x] Conferir histórico Git (`git log --oneline` com >= 5 commits TDD progressivos) e `git status` limpo — **Concluída** (15+ commits progressivos na `main`)
 - [ ] Enviar para o GitHub (`git push -u origin main`) em `https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz`
 
 ---
@@ -191,7 +191,7 @@ flowchart TD
 | **Onda 3A** — TDD Green RF01 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | `c8b8989` | `validar_emprestimo` implementado com 38/38 testes passando |
 | **Onda 3B** — TDD Green RF02 | Guilherme | `feat/onda3ab-calculadora-green` | **Concluída** | _commit da branch_ | `calcular_multa` implementado com `Decimal` e teto R$ 150,00; suíte completa 63/63 passando |
 | **Onda 3C** — API FastAPI + Testes API | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | `2104d09` | `src/api/schemas.py`, `src/api/app.py` e `tests/test_api.py` (21 testes; suíte 84/84 verde; ruff e pylint 10/10) |
-| **Onda 4A/4B** — Cobertura & Estática | Guilherme | `main` | **Concluída** | `4e776a6`, _commit atual_ | Cobertura 100% linhas (123/123) e 100% ramos (20/20); Pylint `9.29/10` → `10.00/10`, Ruff `2` → `0` erros, Radon `A (1.69)` |
+| **Onda 4A/4B** — Cobertura & Estática | Guilherme | `main` | **Concluída** | `4e776a6`, `9d0023a` | Cobertura 100% linhas (123/123) e 100% ramos (20/20); Pylint `9.29/10` → `10.00/10`, Ruff `2` → `0` erros, Radon `A (1.69)` |
 | **Onda 5** — Análise de Mutantes | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | `f91209b` | `docs/evidencias/mutantes.md`: 3/3 mutantes mortos (100%), reversões verificadas, `git diff src/domain/` vazio e 84/84 verde |
-| **Onda 6A** — Relatório Técnico PDF | _A definir_ | `docs/onda6-relatorio-pdf` | Pendente | — | — |
+| **Onda 6A** — Relatório Técnico PDF | Guilherme | `main` | **Concluída** | _commit final_ | `docs/relatorio_tecnico.html` e `docs/relatorio_tecnico.pdf` (5 páginas exatas) com tabelas EP/BVA, cobertura 100%, 3 mutantes, análise estática Antes x Depois e parecer técnico Pareto 80-20 |
 | **Onda 6B** — Validação E2E (API + Frontend) | Trilha A | `feat/trilha-a-api-e-mutantes` | **Concluída** | _próximo commit_ | Servidor `uvicorn src.api.app:app` validado em HTTP real: `/`, `/static/*`, `/health`, aprovado, pendência (400), limite (400) e multas (3, 4, 10, 11, 35 dias) |

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Técnico — CalculadoraEmprestimo</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 13mm 11mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #1a2433;
+      font-size: 8.7pt;
+      line-height: 1.38;
+      background: #ffffff;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Header Banner */
+    .report-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .report-header .kicker {
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .report-header h1 {
+      font-size: 15.5pt;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .report-header .meta {
+      font-size: 8.2pt;
+      opacity: 0.92;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      border: 1px solid #d7e0ef;
+      background: #f8fafd;
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-value {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: block;
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 7.5pt;
+      color: #526075;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      color: #1e3a8a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 3px;
+      margin: 10px 0 8px 0;
+    }
+
+    h3 {
+      font-size: 9.6pt;
+      color: #1f2937;
+      margin: 8px 0 5px 0;
+    }
+
+    p {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 9px;
+      font-size: 8pt;
+    }
+
+    th, td {
+      border: 1px solid #cfd8e6;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3fb;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    code {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 7.8pt;
+      background: #f1f5f9;
+      padding: 1px 3px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    .terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 7.3pt;
+      line-height: 1.35;
+      padding: 9px 11px;
+      border-radius: 6px;
+      white-space: pre;
+      overflow-x: hidden;
+      margin-bottom: 9px;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .terminal.success {
+      border-left-color: #22c55e;
+    }
+
+    .terminal.warn {
+      border-left-color: #f59e0b;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+    }
+
+    .bar-wrap {
+      width: 72px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #16a34a;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opinion-box {
+      background: #f8fafd;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-top: 8px;
+    }
+
+    .opinion-box p {
+      font-size: 8.9pt;
+      line-height: 1.5;
+      margin-bottom: 7px;
+    }
+
+    .opinion-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .small-note {
+      font-size: 7.6pt;
+      color: #526075;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <div class="report-header">
+    <div class="kicker">N3 — Testes Automatizados · Engenharia de Software</div>
+    <h1>Relatório Técnico: Componente <code>CalculadoraEmprestimo</code></h1>
+    <div class="meta">
+      <strong>Equipe:</strong> Guilherme Leal &amp; Luiz Felipe &nbsp;|&nbsp;
+      <strong>Stack:</strong> Python 3.14, FastAPI, Pytest, Coverage, Pylint, Ruff, Radon<br/>
+      <strong>Repositório GitHub:</strong> https://github.com/guilhermeleal-unirv/n3-testes-automatizados-guilherme-luiz
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-value">84 / 84</span>
+      <span class="kpi-label">Testes Automatizados (AAA)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">100,00%</span>
+      <span class="kpi-label">Linhas (123/123) &amp; Ramos (20/20)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">3 / 3</span>
+      <span class="kpi-label">Mutantes Mortos (100% Score)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">10.00 / 10</span>
+      <span class="kpi-label">Pylint Final (Ruff: 0 erros)</span>
+    </div>
+  </div>
+
+  <p>
+    Este relatório documenta o projeto, a implementação incremental orientada a testes (<strong>TDD</strong>) e a validação
+    estrutural do módulo de domínio <code>CalculadoraEmprestimo</code> (elegibilidade de empréstimos <strong>RF01</strong> e
+    cálculo de multas progressivas com teto <strong>RF02</strong>), exposto via API REST em <strong>FastAPI</strong> com
+    interface web estática (HTML/CSS/JS). O histórico Git registra mais de 10 commits progressivos (Red → Green → Refactor).
+  </p>
+
+  <h2>1. Partição de Equivalência (EP) — RF01 e RF02</h2>
+
+  <h3>1.1 Classes de Equivalência — RF01 (Elegibilidade e Prazo de Empréstimo)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:19%;">Entrada</th>
+        <th style="width:39%;">Classes Válidas (CV)</th>
+        <th style="width:42%;">Classes Inválidas (CI)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>perfil</code></td>
+        <td><code>CV-01</code> GRADUACAO (3 livros, 15d)<br/><code>CV-02</code> POS_GRADUACAO (5 livros, 30d)<br/><code>CV-03</code> PROFESSOR (10 livros, 45d)</td>
+        <td><code>CI-01</code> <code>None</code> (nulo) → <code>ValueError</code><br/><code>CI-02</code> perfil desconhecido / tipo inválido (ex.: <code>"VISITANTE"</code>, <code>123</code>) → <code>ValueError</code></td>
+      </tr>
+      <tr>
+        <td><code>livros_atuais</code></td>
+        <td><code>CV-04</code> inteiro <code>&gt;= 0</code></td>
+        <td><code>CI-03</code> inteiro <code>&lt; 0</code> → <code>ValueError</code><br/><code>CI-04</code> não inteiro (<code>"1"</code>, <code>2.5</code>, <code>None</code>, <code>bool</code>) → <code>ValueError</code></td>
+      </tr>
+      <tr>
+        <td><code>livros_solicitados</code></td>
+        <td><code>CV-05</code> inteiro <code>&gt;= 1</code></td>
+        <td><code>CI-05</code> inteiro <code>&lt;= 0</code> → <code>ValueError</code><br/><code>CI-06</code> não inteiro (<code>"1"</code>, <code>1.5</code>, <code>None</code>, <code>bool</code>) → <code>ValueError</code></td>
+      </tr>
+      <tr>
+        <td><code>possui_pendencia</code></td>
+        <td><code>CV-06</code> <code>False</code> (sem pendências)</td>
+        <td><code>CI-07</code> <code>True</code> → <code>PendenciaFinanceiraError</code><br/><code>CI-08</code> não booleano (<code>None</code>, <code>"sim"</code>, <code>1</code>) → <code>ValueError</code></td>
+      </tr>
+      <tr>
+        <td>Soma de livros</td>
+        <td><code>CV-07</code> <code>atuais + solicitados &lt;= limite</code></td>
+        <td><code>CI-09</code> <code>atuais + solicitados &gt; limite</code> → <code>LimiteLivrosExcedidoError</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Classes de Equivalência — RF02 (Cálculo de Multa por Atraso)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:19%;">Entrada</th>
+        <th style="width:45%;">Classes Válidas (CV)</th>
+        <th style="width:36%;">Classes Inválidas (CI)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>dias_atraso</code></td>
+        <td><code>CV-08</code> <code>0..3</code> (isenção: R$ 0,00)<br/><code>CV-09</code> <code>4..10</code> (R$ 2,50/dia desde o 1º dia)<br/><code>CV-10</code> <code>11..34</code> (R$ 25,00 + R$ 5,00/dia excedente)<br/><code>CV-11</code> <code>&gt;= 35</code> (teto máximo R$ 150,00)</td>
+        <td><code>CI-10</code> inteiro <code>&lt; 0</code> → <code>ValueError</code><br/><code>CI-11</code> não inteiro (<code>"5"</code>, <code>5.5</code>, <code>None</code>, <code>True</code>) → <code>ValueError</code></td>
+      </tr>
+      <tr>
+        <td><code>perfil</code></td>
+        <td><code>CV-12</code> <code>GRADUACAO</code>, <code>POS_GRADUACAO</code> ou <code>PROFESSOR</code> (não altera o valor da multa)</td>
+        <td><code>CI-12</code> <code>None</code> → <code>ValueError</code><br/><code>CI-13</code> perfil desconhecido / string → <code>ValueError</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Casos de Teste Representativos (EP — CT-01..CT-13 e CT-20..CT-27)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">ID</th>
+        <th style="width:10%;">Req.</th>
+        <th style="width:41%;">Entradas</th>
+        <th style="width:16%;">Classes</th>
+        <th style="width:24%;">Resultado Esperado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CT-01..03</td><td>RF01</td><td>GRAD(1,1,F) / POS(2,2,F) / PROF(5,3,F)</td><td>CV-01..07</td><td>Aprovado: 15d / 30d / 45d</td></tr>
+      <tr><td>CT-04..09,11</td><td>RF01</td><td>Perfil <code>None</code>/<code>"VISITANTE"</code>; qtds <code>-1</code>,<code>0</code>,<code>"1"</code>,<code>1.5</code>; pend. <code>None</code></td><td>CI-01..06, 08</td><td><code>ValueError</code></td></tr>
+      <tr><td>CT-10, 13</td><td>RF01</td><td>GRAD(0,1,True) / PROF(8,1,True)</td><td>CI-07</td><td><code>PendenciaFinanceiraError</code></td></tr>
+      <tr><td>CT-12</td><td>RF01</td><td>GRAD(2,2,False) → soma 4 &gt; 3</td><td>CI-09</td><td><code>LimiteLivrosExcedidoError</code></td></tr>
+      <tr><td>CT-20..23</td><td>RF02</td><td>2d / 7d / 20d / 50d com perfis válidos</td><td>CV-08..12</td><td>R$ 0,00 / 17,50 / 75,00 / 150,00</td></tr>
+      <tr><td>CT-24..27</td><td>RF02</td><td><code>-5</code>d, <code>"5"</code>d, perfil <code>None</code> ou <code>"VISITANTE"</code></td><td>CI-10..13</td><td><code>ValueError</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <div class="page-break"></div>
+
+  <h2>2. Análise do Valor Limite (BVA) — Fronteiras Críticas</h2>
+
+  <h3>2.1 BVA para RF01 — Limites por Perfil e Fronteiras de Quantidade</h3>
+  <div class="two-col">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Perfil</th>
+          <th class="center">Atu.+Sol.</th>
+          <th>Posição</th>
+          <th>Esperado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>BVA-01</td><td>GRADUACAO</td><td class="center">1+1 = 2</td><td>Lim − 1</td><td>Aprov. 15d</td></tr>
+        <tr><td>BVA-02</td><td>GRADUACAO</td><td class="center">2+1 = 3</td><td><strong>Limite</strong></td><td>Aprov. 15d</td></tr>
+        <tr><td>BVA-03</td><td>GRADUACAO</td><td class="center">3+1 = 4</td><td>Lim + 1</td><td><code>LimiteError</code></td></tr>
+        <tr><td>BVA-04</td><td>POS_GRAD</td><td class="center">3+1 = 4</td><td>Lim − 1</td><td>Aprov. 30d</td></tr>
+        <tr><td>BVA-05</td><td>POS_GRAD</td><td class="center">4+1 = 5</td><td><strong>Limite</strong></td><td>Aprov. 30d</td></tr>
+        <tr><td>BVA-06</td><td>POS_GRAD</td><td class="center">5+1 = 6</td><td>Lim + 1</td><td><code>LimiteError</code></td></tr>
+        <tr><td>BVA-07</td><td>PROFESSOR</td><td class="center">8+1 = 9</td><td>Lim − 1</td><td>Aprov. 45d</td></tr>
+        <tr><td>BVA-08</td><td>PROFESSOR</td><td class="center">9+1 = 10</td><td><strong>Limite</strong></td><td>Aprov. 45d</td></tr>
+        <tr><td>BVA-09</td><td>PROFESSOR</td><td class="center">10+1 = 11</td><td>Lim + 1</td><td><code>LimiteError</code></td></tr>
+        <tr><td>BVA-10</td><td>GRADUACAO</td><td class="center">0+3 = 3</td><td>Só solic.</td><td>Aprov. 15d</td></tr>
+        <tr><td>BVA-11</td><td>GRADUACAO</td><td class="center">0+4 = 4</td><td>Só solic.+1</td><td><code>LimiteError</code></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th class="center">Atuais</th>
+          <th class="center">Solic.</th>
+          <th>Fronteira</th>
+          <th>Esperado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>BVA-12</td><td class="center">-1</td><td class="center">1</td><td>Atuais &lt; mín</td><td><code>ValueError</code></td></tr>
+        <tr><td>BVA-13</td><td class="center">0</td><td class="center">1</td><td>Atuais mín</td><td>Aprov. 15d</td></tr>
+        <tr><td>BVA-14</td><td class="center">1</td><td class="center">1</td><td>Atuais mín+1</td><td>Aprov. 15d</td></tr>
+        <tr><td>BVA-15</td><td class="center">0</td><td class="center">-1</td><td>Solic. neg.</td><td><code>ValueError</code></td></tr>
+        <tr><td>BVA-16</td><td class="center">0</td><td class="center">0</td><td>Solic. &lt; mín</td><td><code>ValueError</code></td></tr>
+        <tr><td>BVA-17</td><td class="center">0</td><td class="center">1</td><td>Solic. mín</td><td>Aprov. 15d</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 BVA para RF02 — Faixas de Multa e Ponto Exato do Teto (R$ 150,00)</h3>
+  <p>
+    O ponto exato em que a multa atinge o teto de <strong>R$ 150,00</strong> resolve-se por
+    <code>25,00 + (dias − 10) × 5,00 = 150,00 ⇒ dias = 35</code>. Logo, as fronteiras críticas incluem
+    <strong>34, 35 e 36 dias</strong>, além de <code>-1, 0, 3, 4, 10 e 11</code>.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%;">ID</th>
+        <th class="center" style="width:9%;">Dias</th>
+        <th style="width:31%;">Fronteira Crítica</th>
+        <th style="width:28%;">Memória de Cálculo</th>
+        <th style="width:22%;">Resultado Esperado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>BVA-20</td><td class="center">-1</td><td>Abaixo do mínimo válido</td><td>Entrada negativa</td><td><code>ValueError</code></td></tr>
+      <tr><td>BVA-21</td><td class="center">0</td><td>Início da isenção</td><td>Tolerância (0..3)</td><td><code>Decimal("0.00")</code></td></tr>
+      <tr><td>BVA-22</td><td class="center">3</td><td>Fim da isenção</td><td>Tolerância (0..3)</td><td><code>Decimal("0.00")</code></td></tr>
+      <tr><td>BVA-23</td><td class="center">4</td><td>Início da faixa R$ 2,50/dia</td><td>4 × R$ 2,50</td><td><code>Decimal("10.00")</code></td></tr>
+      <tr><td>BVA-24</td><td class="center">10</td><td>Fim da faixa R$ 2,50/dia</td><td>10 × R$ 2,50</td><td><code>Decimal("25.00")</code></td></tr>
+      <tr><td>BVA-25</td><td class="center">11</td><td>Início da faixa progressiva</td><td>R$ 25,00 + 1 × R$ 5,00</td><td><code>Decimal("30.00")</code></td></tr>
+      <tr><td>BVA-26</td><td class="center">34</td><td>Último valor abaixo do teto</td><td>R$ 25,00 + 24 × R$ 5,00</td><td><code>Decimal("145.00")</code></td></tr>
+      <tr><td>BVA-27</td><td class="center"><strong>35</strong></td><td><strong>Ponto exato do teto máximo</strong></td><td>R$ 25,00 + 25 × R$ 5,00</td><td><code>Decimal("150.00")</code></td></tr>
+      <tr><td>BVA-28</td><td class="center">36</td><td>Primeiro valor limitado pelo teto</td><td>min(R$ 155,00; R$ 150,00)</td><td><code>Decimal("150.00")</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 Evolução Incremental via TDD no Repositório Git</h3>
+  <p class="small-note">Histórico progressivo registrado em <code>.git</code> demonstrando Red → Green → Refactor (superando o mínimo exigido de 5 commits):</p>
+  <div class="terminal">444a3ed chore: inicializa estrutura do projeto e configuracoes de qualidade
+2d626c5 docs(casos-teste): adiciona particao de equivalencia e analise do valor limite
+c5338d5 feat(domain): adiciona contratos de dominio e stub da CalculadoraEmprestimo
+731312b feat(frontend): adiciona interface estatica HTML/CSS/JS para RF01 e RF02
+4598486 test(rf01): adiciona testes unitarios AAA para elegibilidade e prazo (Red)
+5db5775 test(rf02): adiciona testes unitarios AAA para calculo de multa e BVA (Red)
+c8b8989 feat(rf01): implementa validar_emprestimo na CalculadoraEmprestimo (Green)
+7fd06e1 feat(rf02): implementa calcular_multa com faixas progressivas e teto (Green)
+2104d09 feat(api): adiciona API FastAPI, frontend estatico e testes de integracao
+f91209b docs(mutantes): adiciona analise e evidencias dos 3 mutantes manuais
+4e776a6 test: registra evidencias de cobertura de linhas e ramos 100%
+9d0023a refactor: corrige apontamentos da analise estatica (pylint, ruff e radon)</div>
+
+  <!-- ==================== PÁGINA 3 ==================== -->
+  <div class="page-break"></div>
+
+  <h2>3. Execução da Suíte de Testes (AAA) e Cobertura de Código</h2>
+
+  <p>
+    Todos os <strong>84 testes automatizados</strong> (38 unitários de RF01, 25 unitários de RF02 e 21 de integração da API FastAPI)
+    foram estruturados explicitamente no padrão <strong>AAA (Arrange, Act, Assert)</strong>. A análise de cobertura foi executada com
+    <code>pytest-cov</code> habilitando <code>--cov-branch</code> para mensurar simultaneamente <strong>Cobertura de Instruções (Linhas)</strong>
+    e <strong>Cobertura de Ramos (Decisões)</strong>.
+  </p>
+
+  <h3>3.1 Evidência de Execução da Suíte e Relatório de Cobertura (Terminal)</h3>
+  <div class="terminal success">$ .\.venv\Scripts\python.exe -m pytest -q --cov=src --cov-branch --cov-report=term-missing
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\grlgu\OneDrive\Documentos\Projects\n3_testes_automatizados
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
+collected 84 items
+
+tests\test_api.py .....................                                  [ 25%]
+tests\test_rf01_emprestimo.py ......................................     [ 70%]
+tests\test_rf02_multa.py .........................                       [100%]
+
+=============================== tests coverage ================================
+Name                                   Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------
+src\__init__.py                            0      0      0      0   100%
+src\api\__init__.py                        2      0      0      0   100%
+src\api\app.py                            38      0      4      0   100%
+src\api\schemas.py                        13      0      0      0   100%
+src\domain\__init__.py                     4      0      0      0   100%
+src\domain\calculadora_emprestimo.py      47      0     16      0   100%
+src\domain\exceptions.py                   3      0      0      0   100%
+src\domain\models.py                      16      0      0      0   100%
+----------------------------------------------------------------------------------
+TOTAL                                    123      0     20      0   100%
+Required test coverage of 90.0% reached. Total coverage: 100.00%
+======================= 84 passed, 2 warnings in 0.46s ========================</div>
+
+  <h3>3.2 Consolidação Visual de Cobertura por Módulo (Meta: &gt;= 90% de Ramos)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Módulo</th>
+        <th class="center">Instruções</th>
+        <th class="center">Perdidas</th>
+        <th class="center">Ramos</th>
+        <th class="center">Ramos Parciais</th>
+        <th>Cobertura Combinada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>src/domain/calculadora_emprestimo.py</code></td>
+        <td class="center">47</td><td class="center">0</td><td class="center">16</td><td class="center">0</td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100%</strong> <span class="badge-ok">META SUPERADA</span></td>
+      </tr>
+      <tr>
+        <td><code>src/domain/models.py</code></td>
+        <td class="center">16</td><td class="center">0</td><td class="center">0</td><td class="center">0</td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100%</strong></td>
+      </tr>
+      <tr>
+        <td><code>src/domain/exceptions.py</code></td>
+        <td class="center">3</td><td class="center">0</td><td class="center">0</td><td class="center">0</td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100%</strong></td>
+      </tr>
+      <tr>
+        <td><code>src/api/app.py</code></td>
+        <td class="center">38</td><td class="center">0</td><td class="center">4</td><td class="center">0</td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100%</strong></td>
+      </tr>
+      <tr>
+        <td><code>src/api/schemas.py</code> &amp; <code>__init__.py</code></td>
+        <td class="center">19</td><td class="center">0</td><td class="center">0</td><td class="center">0</td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100%</strong></td>
+      </tr>
+      <tr>
+        <td><strong>TOTAL DO PROJETO (<code>src/</code>)</strong></td>
+        <td class="center"><strong>123</strong></td><td class="center"><strong>0</strong></td><td class="center"><strong>20</strong></td><td class="center"><strong>0</strong></td>
+        <td><span class="bar-wrap"><span class="bar-fill"></span></span> <strong>100,00%</strong> <span class="badge-ok">&gt;= 90% OK</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Exemplo de Estrutura AAA Adotada na Suíte</h3>
+  <div class="terminal">def test_deve_limitar_multa_ao_teto_de_150_reais(self, dias_atraso: int) -&gt; None:
+    """Valida aplicação do teto máximo de R$ 150,00 a partir de 35 dias."""
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    teto = Decimal("150.00")
+
+    # Act
+    multa = calculadora.calcular_multa(dias_atraso=dias_atraso, perfil=PerfilUsuario.GRADUACAO)
+
+    # Assert
+    assert multa == teto</div>
+
+  <!-- ==================== PÁGINA 4 ==================== -->
+  <div class="page-break"></div>
+
+  <h2>4. Análise de Mutantes (3 Defeitos Intencionais)</h2>
+
+  <p>
+    Para avaliar a capacidade real de detecção de falhas da suíte de testes (além da simples execução de linhas), foram inseridos
+    manualmente <strong>3 mutantes</strong> em <code>src/domain/calculadora_emprestimo.py</code>, <strong>um por vez</strong>,
+    executando a suíte completa de 84 testes a cada iteração e revertendo o arquivo imediatamente com
+    <code>git checkout -- src/domain/calculadora_emprestimo.py</code>.
+  </p>
+
+  <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="kpi-card">
+      <span class="kpi-value">3 / 3 Mortos</span>
+      <span class="kpi-label">Mutation Score: 100%</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">0</span>
+      <span class="kpi-label">Mutantes Sobreviventes</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">Revertidos</span>
+      <span class="kpi-label"><code>git diff</code> limpo · 84/84 verde</span>
+    </div>
+  </div>
+
+  <h3>4.1 Tabela Completa de Análise de Mutação</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%;">ID</th>
+        <th style="width:18%;">Localização e Tipo</th>
+        <th style="width:27%;">Mutação Aplicada (Diff)</th>
+        <th class="center" style="width:11%;">Resultado</th>
+        <th style="width:38%;">Testes que Mataram o Mutante e Ajuste</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>M1</strong></td>
+        <td><code>validar_emprestimo</code><br/>Operador relacional (RF01)</td>
+        <td><code>- if total_livros &gt; limite:</code><br/><code>+ if total_livros &gt;= limite:</code></td>
+        <td class="center"><span class="badge-ok">MORTO</span><br/><span class="small-note">7 / 84 falhas</span></td>
+        <td><strong>4 unitários</strong> (<code>GRAD 2+1</code>, <code>GRAD 0+3</code>, <code>POS 4+1</code>, <code>PROF 9+1</code>) e <strong>3 de API</strong> nos limites exatos. <em>Ajuste:</em> não necessário (BVA já cobria todas as fronteiras).</td>
+      </tr>
+      <tr>
+        <td><strong>M2</strong></td>
+        <td><code>TETO_MULTA</code><br/>Constante financeira (RF02)</td>
+        <td><code>- TETO_MULTA = Decimal("150.00")</code><br/><code>+ TETO_MULTA = Decimal("140.00")</code></td>
+        <td class="center"><span class="badge-ok">MORTO</span><br/><span class="small-note">8 / 84 falhas</span></td>
+        <td><strong>5 unitários</strong> (34, 35, 36, 50 e 100 dias) e <strong>3 de API</strong> (34, 35 e 40 dias). Inclusive o teste BVA de 34 dias (R$ 145,00) detectou o teto incorreto. <em>Ajuste:</em> não necessário.</td>
+      </tr>
+      <tr>
+        <td><strong>M3</strong></td>
+        <td><code>calcular_multa</code><br/>Fronteira de faixa (RF02)</td>
+        <td><code>- if dias_atraso &lt;= self.DIAS_ISENCAO:</code><br/><code>+ if dias_atraso &lt; self.DIAS_ISENCAO:</code></td>
+        <td class="center"><span class="badge-ok">MORTO</span><br/><span class="small-note">2 / 84 falhas</span></td>
+        <td><strong>1 unitário</strong> (<code>BVA-22</code>: 3 dias retornou <code>7.50 != 0.00</code>) e <strong>1 de API</strong> (3 dias retornou <code>7.5 != 0.0</code>). <em>Ajuste:</em> não necessário.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Evidência de Execução dos Mutantes e Reversão</h3>
+  <div class="terminal"># Mutante M1: if total_livros &gt;= limite:
+FAILED test_rf01_emprestimo.py::...::test_deve_aprovar_emprestimo[GRADUACAO-2-1-15-3] - LimiteLivrosExcedidoError
+FAILED test_rf01_emprestimo.py::...::test_deve_aprovar_emprestimo[POS_GRADUACAO-4-1-30-5] - LimiteLivrosExcedidoError
+FAILED test_rf01_emprestimo.py::...::test_deve_aprovar_emprestimo[PROFESSOR-9-1-45-10] - LimiteLivrosExcedidoError
+FAILED test_api.py::...::test_deve_aprovar_emprestimo_e_retornar_200[...] - assert 400 == 200
+=&gt; 7 failed, 77 passed  [MUTANTE M1 MORTO]  -&gt; git checkout -- src/domain/calculadora_emprestimo.py
+
+# Mutante M2: TETO_MULTA = Decimal("140.00")
+FAILED test_rf02_multa.py::...::test_deve_cobrar_progressivo[34-145.00] - assert Decimal('140.00') == Decimal('145.00')
+FAILED test_rf02_multa.py::...::test_deve_limitar_multa_ao_teto_de_150_reais[35] - assert Decimal('140.00') == Decimal('150.00')
+=&gt; 8 failed, 76 passed  [MUTANTE M2 MORTO]  -&gt; git checkout -- src/domain/calculadora_emprestimo.py
+
+# Mutante M3: if dias_atraso &lt; self.DIAS_ISENCAO:
+FAILED test_rf02_multa.py::...::test_deve_isentar_multa_quando_atraso_ate_3_dias[3-0.00] - assert Decimal('7.50') == Decimal('0.00')
+FAILED test_api.py::...::test_deve_calcular_multa_e_retornar_200[3-0.0-Isencao-False] - assert 7.5 == 0.0
+=&gt; 2 failed, 82 passed  [MUTANTE M3 MORTO]  -&gt; git checkout -- src/domain/calculadora_emprestimo.py
+
+# Verificacao pos-reversao:
+$ git diff src/domain/   -&gt; (vazio)
+$ pytest -q              -&gt; 84 passed (100% verde)</div>
+
+  <p>
+    Observa-se que o <strong>Mutante M3</strong> foi morto por apenas 2 testes (exatamente os casos BVA de <code>3 dias</code>).
+    Caso a suíte tivesse utilizado apenas valores centrais da partição (como <code>0</code> ou <code>2</code> dias) sem aplicar
+    Análise do Valor Limite, esse defeito teria sobrevivido mesmo com 100% de cobertura de linhas e ramos.
+  </p>
+
+  <!-- ==================== PÁGINA 5 ==================== -->
+  <div class="page-break"></div>
+
+  <h2>5. Análise Estática — Comparativo "Antes x Depois"</h2>
+
+  <p>
+    Todo o código-fonte (<code>src/</code>) e a suíte de testes (<code>tests/</code>) foram submetidos a três ferramentas de análise
+    estática: <strong>Ruff</strong> (linting e estilo PEP 8), <strong>Pylint</strong> (code smells, convenções e documentação) e
+    <strong>Radon</strong> (complexidade ciclomática).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ferramenta / Métrica</th>
+        <th class="center">Antes da Refatoração</th>
+        <th class="center">Depois da Refatoração</th>
+        <th>Ação de Refatoração Aplicada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ruff</strong> (<code>ruff check src tests</code>)</td>
+        <td class="center"><span class="badge-warn">2 erros (E501)</span></td>
+        <td class="center"><span class="badge-ok">0 erros (All passed)</span></td>
+        <td>Quebra de 2 comentários acima de 100 colunas em <code>tests/test_rf01_emprestimo.py</code> (linhas 24 e 30).</td>
+      </tr>
+      <tr>
+        <td><strong>Pylint</strong> (<code>pylint src tests</code>)</td>
+        <td class="center"><span class="badge-warn">9.29 / 10 (17 avisos)</span></td>
+        <td class="center"><span class="badge-ok">10.00 / 10 (0 avisos)</span></td>
+        <td>Correção de 2 <code>C0301</code> e adição de 15 docstrings descritivas (<code>C0116</code>) nos métodos de teste de RF01 e RF02.</td>
+      </tr>
+      <tr>
+        <td><strong>Radon CC</strong> (<code>radon cc src -s -a</code>)</td>
+        <td class="center"><span class="badge-ok">Média A (1.69)</span></td>
+        <td class="center"><span class="badge-ok">Média A (1.69)</span></td>
+        <td>Todos os 26 blocos de produção mantidos na faixa <strong>A</strong> (complexidade máxima = 4).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <h3>Evidência — ANTES</h3>
+      <div class="terminal warn">=== RUFF CHECK (ANTES) ===
+E501 Line too long (101 &gt; 100)
+  --&gt; tests\test_rf01_emprestimo.py:24:101
+E501 Line too long (103 &gt; 100)
+  --&gt; tests\test_rf01_emprestimo.py:30:101
+Found 2 errors.
+
+=== PYLINT (ANTES) ===
+tests\test_rf01_emprestimo.py: 2x C0301, 7x C0116
+tests\test_rf02_multa.py:      8x C0116
+-----------------------------------
+Your code has been rated at 9.29/10
+
+=== RADON CC (ANTES) ===
+26 blocks analyzed. Average: A (1.69)</div>
+    </div>
+    <div>
+      <h3>Evidência — DEPOIS</h3>
+      <div class="terminal success">=== RUFF CHECK (DEPOIS) ===
+All checks passed!
+
+=== PYLINT (DEPOIS) ===
+-----------------------------------
+Your code has been rated at 10.00/10
+(previous run: 9.29/10, +0.71)
+
+=== RADON CC (DEPOIS) ===
+src\domain\calculadora_emprestimo.py: A (2..4)
+src\api\app.py:                       A (1..3)
+26 blocks analyzed. Average: A (1.69)
+
+=== PYTEST REGRESSAO ===
+84 passed, 100.00% coverage in 0.46s</div>
+    </div>
+  </div>
+
+  <h2>6. Parecer Técnico — Cobertura 100% e Princípio de Pareto (80-20)</h2>
+
+  <div class="opinion-box">
+    <p>
+      Embora atingir <strong>100% de cobertura de linhas e ramos</strong> seja um indicador positivo de disciplina na escrita de
+      testes, essa métrica <strong>não garante a ausência de defeitos</strong>. A cobertura estrutural mede apenas quais instruções
+      e decisões foram executadas durante a suíte, mas nada diz sobre a qualidade dos oráculos de teste (asserções), sobre requisitos
+      omitidos na implementação ou sobre erros sutis de fronteira. Um teste que executa um método sem validar corretamente o valor
+      retornado — ou que escolhe dados distantes dos limites críticos, como demonstrado no Mutante M3 — pode alcançar 100% de
+      cobertura e, ainda assim, deixar passar falhas graves de negócio, problemas de concorrência ou falhas de integração. Por isso,
+      a cobertura deve ser tratada como condição mínima de visibilidade, complementada por técnicas caixa-preta (EP e BVA) e análise
+      de mutantes.
+    </p>
+    <p>
+      Em projetos reais com prazo e orçamento finitos, o <strong>Princípio de Pareto (Regra 80-20)</strong> oferece um critério
+      prático para alocar o esforço de testes: historicamente, cerca de 80% dos defeitos críticos de um sistema concentram-se em
+      aproximadamente 20% dos módulos — geralmente aqueles com maior complexidade de regras de negócio, cálculos financeiros,
+      validações de segurança ou alta taxa de alteração. Em vez de dispersar esforço perseguindo 100% de cobertura em código
+      trivial ou de infraestrutura (<em>boilerplate</em>), a engenharia de testes deve concentrar testes unitários rigorosos, BVA,
+      análise de mutação e análise estática justamente sobre esse núcleo crítico — neste projeto, representado pela
+      <code>CalculadoraEmprestimo</code> — maximizando a detecção de defeitos de alto impacto com o melhor retorno sobre o tempo
+      investido.
+    </p>
+  </div>
+
+</body>
+</html>
